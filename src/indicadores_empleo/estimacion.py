@@ -74,6 +74,8 @@ def estimar(
     n_h = universo.groupBy("anio", estrato).agg(F.countDistinct(upm).alias("n_h"))
 
     # Totales ponderados y conteos por celda × estrato × UPM (una sola pasada).
+    # Ojo: Spark resuelve nombres sin distinguir mayúsculas; por eso los totales de la celda se
+    # llaman `tot_y_*` / `tot_n_*` y no `Y_*` / `N_*` (chocarían con `y_*` / `n_*` en el join).
     por_upm = apiladas.groupBy(*celda, estrato, upm).agg(
         *[F.sum(F.col(peso) * F.col(c)).alias(f"y_{c}") for c in componentes],
         *[F.sum(F.col(c)).alias(f"n_{c}") for c in componentes],
@@ -82,8 +84,8 @@ def estimar(
         por_upm = materializar(por_upm)
 
     por_celda = por_upm.groupBy(*celda).agg(
-        *[F.sum(f"y_{c}").alias(f"Y_{c}") for c in componentes],
-        *[F.sum(f"n_{c}").cast("long").alias(f"N_{c}") for c in componentes],
+        *[F.sum(f"y_{c}").alias(f"tot_y_{c}") for c in componentes],
+        *[F.sum(f"n_{c}").cast("long").alias(f"tot_n_{c}") for c in componentes],
         F.countDistinct(upm).alias("n_upm"),
     )
 
@@ -91,10 +93,10 @@ def estimar(
     for ind in indicadores:
         num, den = ind["numerador"], ind.get("denominador")
         escala = float(ind.get("escala", 1))
-        cols_celda = [*celda, f"Y_{num}"] + ([f"Y_{den}"] if den else [])
+        cols_celda = [*celda, f"tot_y_{num}"] + ([f"tot_y_{den}"] if den else [])
         base = por_upm.join(por_celda.select(*cols_celda), on=celda)
         if den:
-            t = (F.col(f"y_{num}") - F.col(f"Y_{num}") / F.col(f"Y_{den}") * F.col(f"y_{den}")) / F.col(f"Y_{den}")
+            t = (F.col(f"y_{num}") - F.col(f"tot_y_{num}") / F.col(f"tot_y_{den}") * F.col(f"y_{den}")) / F.col(f"tot_y_{den}")
         else:
             t = F.col(f"y_{num}")
 
@@ -118,10 +120,10 @@ def estimar(
             est = est.select(
                 *celda,
                 F.lit(ind["id"]).alias("id_indicador"),
-                (F.col(f"Y_{num}") / F.col(f"Y_{den}") * escala).alias("valor"),
-                F.col(f"Y_{num}").alias("numerador"),
-                F.col(f"Y_{den}").alias("denominador"),
-                F.col(f"N_{den}").alias("n_muestra"),
+                (F.col(f"tot_y_{num}") / F.col(f"tot_y_{den}") * escala).alias("valor"),
+                F.col(f"tot_y_{num}").alias("numerador"),
+                F.col(f"tot_y_{den}").alias("denominador"),
+                F.col(f"tot_n_{den}").alias("n_muestra"),
                 ee.alias("ee"),
                 "n_upm",
             )
@@ -129,10 +131,10 @@ def estimar(
             est = est.select(
                 *celda,
                 F.lit(ind["id"]).alias("id_indicador"),
-                (F.col(f"Y_{num}") * escala).alias("valor"),
-                F.col(f"Y_{num}").alias("numerador"),
+                (F.col(f"tot_y_{num}") * escala).alias("valor"),
+                F.col(f"tot_y_{num}").alias("numerador"),
                 F.lit(None).cast("double").alias("denominador"),
-                F.col(f"N_{num}").alias("n_muestra"),
+                F.col(f"tot_n_{num}").alias("n_muestra"),
                 ee.alias("ee"),
                 "n_upm",
             )
