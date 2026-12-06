@@ -1,0 +1,23 @@
+clave_categoria,desagregacion_id,desagregacion,orden_desagregacion,categoria_codigo,categoria,categoria_orden,orden_global
+total|0,total,Total,0,0,Total,0,0
+sexo|1,sexo,Sexo,1,1,Hombre,1,101
+sexo|2,sexo,Sexo,1,2,Mujer,2,102
+grupo_edad|1,grupo_edad,Grupo de edad,2,1,De 14 a 24 años,1,201
+grupo_edad|2,grupo_edad,Grupo de edad,2,2,De 25 a 44 años,2,202
+grupo_edad|3,grupo_edad,Grupo de edad,2,3,De 45 y más años,3,203
+nivel_educativo|1,nivel_educativo,Nivel educativo,3,1,Primaria 1/,1,301
+nivel_educativo|2,nivel_educativo,Nivel educativo,3,2,Secundaria,2,302
+nivel_educativo|3,nivel_educativo,Nivel educativo,3,3,Superior,3,303
+area|1,area,Área de residencia,4,1,Urbana,1,401
+area|2,area,Área de residencia,4,2,Rural,2,402
+categoria_ocupacion|1,categoria_ocupacion,Categoría de ocupación,5,1,Independiente,1,501
+categoria_ocupacion|2,categoria_ocupacion,Categoría de ocupación,5,2,Dependiente,2,502
+categoria_ocupacion|3,categoria_ocupacion,Categoría de ocupación,5,3,Trabajador familiar no remunerado,3,503
+tamano_empresa|1,tamano_empresa,Tamaño de empresa,6,1,De 1 a 10 trabajadores,1,601
+tamano_empresa|2,tamano_empresa,Tamaño de empresa,6,2,De 11 a 50 trabajadores,2,602
+tamano_empresa|3,tamano_empresa,Tamaño de empresa,6,3,De 51 y más trabajadores,3,603
+rama|5,rama,Rama de actividad,7,5,"Agricultura, pesca y minería",1,701
+rama|1,rama,Rama de actividad,7,1,Manufactura,2,702
+rama|2,rama,Rama de actividad,7,2,Construcción,3,703
+rama|3,rama,Rama de actividad,7,3,Comercio,4,704
+rama|4,rama,Rama de actividad,7,4,Servicios,5,705

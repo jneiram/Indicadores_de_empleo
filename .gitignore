@@ -48,3 +48,6 @@ desktop.ini
 
 # --- Databricks CLI / bundles ---
 .databricks/
+
+# --- Planificación local del tablero (no forma parte del entregable) ---
+_brief/

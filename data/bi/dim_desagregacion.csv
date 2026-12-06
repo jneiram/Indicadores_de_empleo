@@ -1,0 +1,9 @@
+desagregacion_id,desagregacion,desagregacion_orden,solo_ocupados,nota
+total,Total,0,False,
+sexo,Sexo,1,False,
+grupo_edad,Grupo de edad,2,False,
+nivel_educativo,Nivel educativo,3,False,"1/ Primaria incluye sin nivel, educación inicial y básica especial."
+area,Área de residencia,4,False,
+categoria_ocupacion,Categoría de ocupación,5,True,
+tamano_empresa,Tamaño de empresa,6,True,
+rama,Rama de actividad,7,True,

@@ -1,0 +1,28 @@
+departamento_id,ccdd,departamento,nivel,departamento_orden,publicado,es_unidad_mapa,nombre_mapa,ubicacion_mapa,nota
+PE,,Nacional,nacional,0,True,False,,,
+01,01,Amazonas,departamento,1,True,True,Amazonas,"Amazonas, Perú",
+02,02,Áncash,departamento,2,True,True,Áncash,"Áncash, Perú",
+03,03,Apurímac,departamento,3,True,True,Apurímac,"Apurímac, Perú",
+04,04,Arequipa,departamento,4,True,True,Arequipa,"Arequipa, Perú",
+05,05,Ayacucho,departamento,5,True,True,Ayacucho,"Ayacucho, Perú",
+06,06,Cajamarca,departamento,6,True,True,Cajamarca,"Cajamarca, Perú",
+08,08,Cusco,departamento,7,True,True,Cusco,"Cusco, Perú",
+09,09,Huancavelica,departamento,8,True,True,Huancavelica,"Huancavelica, Perú",
+10,10,Huánuco,departamento,9,True,True,Huánuco,"Huánuco, Perú",
+11,11,Ica,departamento,10,True,True,Ica,"Ica, Perú",
+12,12,Junín,departamento,11,True,True,Junín,"Junín, Perú",
+13,13,La Libertad,departamento,12,True,True,La Libertad,"La Libertad, Perú",
+14,14,Lambayeque,departamento,13,True,True,Lambayeque,"Lambayeque, Perú",
+15_1,15,Lima Metropolitana y Prov. Const. Callao,departamento,14,True,False,,,Incluye la Provincia Constitucional del Callao (DIVISION_LIMA = 1).
+15_2,15,Lima región,departamento,15,True,False,,,"Provincias de Lima: Barranca, Cajatambo, Canta, Cañete, Huaral, Huarochirí, Huaura, Oyón y Yauyos (DIVISION_LIMA = 2)."
+16,16,Loreto,departamento,16,True,True,Loreto,"Loreto, Perú",
+17,17,Madre de Dios,departamento,17,True,True,Madre de Dios,"Madre de Dios, Perú",
+18,18,Moquegua,departamento,18,True,True,Moquegua,"Moquegua, Perú",
+19,19,Pasco,departamento,19,True,True,Pasco,"Pasco, Perú",
+20,20,Piura,departamento,20,True,True,Piura,"Piura, Perú",
+21,21,Puno,departamento,21,True,True,Puno,"Puno, Perú",
+22,22,San Martín,departamento,22,True,True,San Martín,"San Martín, Perú",
+23,23,Tacna,departamento,23,True,True,Tacna,"Tacna, Perú",
+24,24,Tumbes,departamento,24,True,True,Tumbes,"Tumbes, Perú",
+25,25,Ucayali,departamento,25,True,True,Ucayali,"Ucayali, Perú",
+15,15,Lima (incluye Callao),departamento_mapa,90,False,True,Lima,"Lima, Perú","Agregado de Lima Metropolitana, Callao y Lima región. Solo para el mapa y para unir fuentes externas."

@@ -1,0 +1,7 @@
+indicador_id,indicador,indicador_corto,indicador_tipo,indicador_unidad,indicador_orden,definicion
+PET,Población en edad de trabajar (PET),PET,nivel,personas,1,"Personas de 14 y más años residentes (OCUP300 en 1-4), con factor anual."
+PEA,Población económicamente activa (PEA),PEA,nivel,personas,2,Ocupados + desocupados abiertos (OCUP300 en 1-2).
+TASA_ACTIVIDAD,Tasa de actividad,T. actividad,tasa,%,3,PEA / PET × 100.
+TASA_OCUPACION,Tasa de ocupación,T. ocupación,tasa,%,4,PEA ocupada / PEA × 100 (convención EPEN-INEI; el complemento es la tasa de desempleo).
+TASA_INACTIVIDAD,Tasa de inactividad,T. inactividad,tasa,%,5,Población inactiva (OCUP300 en 3-4) / PET × 100 = 100 − tasa de actividad.
+TASA_INFORMALIDAD,Tasa de empleo informal,T. empleo informal,tasa,%,6,Ocupados con empleo informal (Informal_P = 1) / PEA ocupada × 100.

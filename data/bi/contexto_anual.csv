@@ -1,0 +1,411 @@
+anio,departamento_id,serie_id,fuente,serie,unidad,regla_anual,ambito,valor,n_meses,mes_max,es_parcial,valor_anterior,variacion_anual_pct
+2024,01,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1076.92401841,12,12,False,,
+2025,01,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1116.97134618,12,12,False,1076.92401841,3.7186771847773414
+2024,02,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,4278.4420108,12,12,False,,
+2025,02,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,4351.09585152,12,12,False,4278.4420108,1.6981377926030161
+2024,03,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1695.05638402,12,12,False,,
+2025,03,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1867.2610435,12,12,False,1695.05638402,10.159228985150271
+2024,04,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,14325.75481759,12,12,False,,
+2025,04,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,15532.73009262,12,12,False,14325.75481759,8.425212426140405
+2024,05,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2021.91102949,12,12,False,,
+2025,05,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2159.60413056,12,12,False,2021.91102949,6.810047477941272
+2024,06,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,5792.00922941,12,12,False,,
+2025,06,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,6036.89406007,12,12,False,5792.00922941,4.227977217587142
+2024,08,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,7251.20980368,12,12,False,,
+2025,08,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,7821.42749059,12,12,False,7251.20980368,7.863759322211505
+2024,09,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,640.99086121,12,12,False,,
+2025,09,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,673.74267694,12,12,False,640.99086121,5.109560480811592
+2024,10,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2533.1841385,12,12,False,,
+2025,10,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2742.68755463,12,12,False,2533.1841385,8.27035875307729
+2024,11,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,6340.50015959,12,12,False,,
+2025,11,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,6538.60187194,12,12,False,6340.50015959,3.1243862055641003
+2024,12,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,8192.90479326,12,12,False,,
+2025,12,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,8548.12382523,12,12,False,8192.90479326,4.335690953741156
+2024,13,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,12233.42569827,12,12,False,,
+2025,13,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,12461.62520525,12,12,False,12233.42569827,1.8653769811367793
+2024,14,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,7191.342688,12,12,False,,
+2025,14,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,7713.0609434,12,12,False,7191.342688,7.254810096459141
+2024,15,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,304760.78361274,12,12,False,,
+2025,15,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,314440.66540294,12,12,False,304760.78361274,3.1762228970050987
+2024,16,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2348.9864486,12,12,False,,
+2025,16,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2548.45155113,12,12,False,2348.9864486,8.491539091205969
+2024,17,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1108.71353899,12,12,False,,
+2025,17,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1273.59943144,12,12,False,1108.71353899,14.871820957486047
+2024,18,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1270.00433309,12,12,False,,
+2025,18,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1342.52119607,12,12,False,1270.00433309,5.709969729281306
+2024,19,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,990.66839844,12,12,False,,
+2025,19,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,1034.96194012,12,12,False,990.66839844,4.4710764721827
+2024,20,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,9049.12191293,12,12,False,,
+2025,20,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,9095.39977336,12,12,False,9049.12191293,0.5114071937065479
+2024,21,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,4964.1709635,12,12,False,,
+2025,21,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,5306.47512832,12,12,False,4964.1709635,6.895495085420222
+2024,22,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,3756.33514176,12,12,False,,
+2025,22,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,3907.94778988,12,12,False,3756.33514176,4.036185334862408
+2024,23,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2662.59452776,12,12,False,,
+2025,23,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2711.71278846,12,12,False,2662.59452776,1.8447518083544834
+2024,24,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,800.20960592,12,12,False,,
+2025,24,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,879.53656686,12,12,False,800.20960592,9.91327276667693
+2024,25,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2066.49789806,12,12,False,,
+2025,25,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,2097.93130128,12,12,False,2066.49789806,1.5210953395843774
+2024,PE,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,407351.74201402,12,12,False,,
+2025,PE,BCRP_CREDITO_DIRECTO,BCRP,Crédito directo al sector privado,millones S/,cierre,departamental,422203.02896229,12,12,False,407351.74201402,3.6458140266793837
+2024,01,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,528.94070362,12,12,False,,
+2025,01,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,689.16061894,12,12,False,528.94070362,30.290713916224643
+2024,02,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,3840.56881479,12,12,False,,
+2025,02,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,4109.99476218,12,12,False,3840.56881479,7.015261550644336
+2024,03,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1490.53640432,12,12,False,,
+2025,03,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1850.11068539,12,12,False,1490.53640432,24.123817441013262
+2024,04,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,17235.2748481,12,12,False,,
+2025,04,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,19036.76764958,12,12,False,17235.2748481,10.452358998374734
+2024,05,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1259.58803101,12,12,False,,
+2025,05,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1582.10877477,12,12,False,1259.58803101,25.605256307602975
+2024,06,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,3224.88541973,12,12,False,,
+2025,06,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,3838.74446242,12,12,False,3224.88541973,19.03506521299583
+2024,08,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,7764.22094278,12,12,False,,
+2025,08,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,8715.201151,12,12,False,7764.22094278,12.248237334156787
+2024,09,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,373.52775531,12,12,False,,
+2025,09,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,441.82478348,12,12,False,373.52775531,18.284324845771806
+2024,10,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1635.64209813,12,12,False,,
+2025,10,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,2022.32241652,12,12,False,1635.64209813,23.640888115565417
+2024,11,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,5438.97906023,12,12,False,,
+2025,11,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,6162.93781603,12,12,False,5438.97906023,13.310563394031272
+2024,12,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,6868.86368237,12,12,False,,
+2025,12,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,7794.22635748,12,12,False,6868.86368237,13.471845095500834
+2024,13,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,11370.83758907,12,12,False,,
+2025,13,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,12572.02934837,12,12,False,11370.83758907,10.563793123337039
+2024,14,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,4743.63169289,12,12,False,,
+2025,14,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,5505.42130764,12,12,False,4743.63169289,16.059206617828494
+2024,15,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,327664.25338275003,12,12,False,,
+2025,15,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,336815.05487611104,12,12,False,327664.25338275003,2.7927371994014294
+2024,16,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1449.50237128,12,12,False,,
+2025,16,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1572.79640701,12,12,False,1449.50237128,8.505956124868131
+2024,17,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,719.87773094,12,12,False,,
+2025,17,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,995.04708171,12,12,False,719.87773094,38.224456590800514
+2024,18,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1616.53886877,12,12,False,,
+2025,18,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1694.5541408,12,12,False,1616.53886877,4.826068431584374
+2024,19,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,906.13943636,12,12,False,,
+2025,19,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1058.27772991,12,12,False,906.13943636,16.78972213825567
+2024,20,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,6037.4040591,12,12,False,,
+2025,20,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,7384.5392399,12,12,False,6037.4040591,22.313152600238894
+2024,21,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,2676.49049517,12,12,False,,
+2025,21,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,3221.79130616,12,12,False,2676.49049517,20.373724919780244
+2024,22,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,2015.5764966,12,12,False,,
+2025,22,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,2527.92771123,12,12,False,2015.5764966,25.41958667876243
+2024,23,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,2573.37578244,12,12,False,,
+2025,23,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,2755.81350755,12,12,False,2573.37578244,7.08943195762175
+2024,24,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,395.77526904,12,12,False,,
+2025,24,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,453.12106769,12,12,False,395.77526904,14.48948510327568
+2024,25,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1343.91905855,12,12,False,,
+2025,25,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,1581.24891742,12,12,False,1343.91905855,17.659535175136455
+2024,PE,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,413174.34999335,12,12,False,,
+2025,PE,BCRP_DEPOSITOS,BCRP,Depósitos en el sistema financiero,millones S/,cierre,departamental,434381.022119291,12,12,False,413174.34999335,5.132620678481703
+2024,PE,BCRP_PD04722MM,BCRP,Tasa de referencia BCRP,%,promedio,nacional,5.6875,12,12,False,,
+2025,PE,BCRP_PD04722MM,BCRP,Tasa de referencia BCRP,%,promedio,nacional,4.5,12,12,False,5.6875,-20.879120879120883
+2024,PE,BCRP_PN01207PM,BCRP,Tipo de cambio interbancario promedio,S/ por US$,promedio,nacional,3.754593096946914,12,12,False,,
+2025,PE,BCRP_PN01207PM,BCRP,Tipo de cambio interbancario promedio,S/ por US$,promedio,nacional,3.5676877451203777,12,12,False,3.754593096946914,-4.978045476579618
+2024,PE,BCRP_PN01273PM,BCRP,Inflación 12 meses (IPC Lima),%,cierre,nacional,1.96630270142824,12,12,False,,
+2025,PE,BCRP_PN01273PM,BCRP,Inflación 12 meses (IPC Lima),%,cierre,nacional,1.50879973918667,12,12,False,1.96630270142824,-23.26716847356507
+2024,PE,BCRP_PN01728AM,BCRP,"PBI, variación % interanual",var. %,promedio,nacional,3.4824908744314746,12,12,False,,
+2025,PE,BCRP_PN01728AM,BCRP,"PBI, variación % interanual",var. %,promedio,nacional,3.441992249357464,12,12,False,3.4824908744314746,-1.1629212116922583
+2024,PE,BCRP_PN31879GM,BCRP,Puestos de trabajo formales,miles,promedio,nacional,5907.780083333332,12,12,False,,
+2025,PE,BCRP_PN31879GM,BCRP,Puestos de trabajo formales,miles,promedio,nacional,6190.564916666667,12,12,False,5907.780083333332,4.78665131986058
+2024,01,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,55122.333333333336,12,12,False,,
+2025,01,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,60999.083333333336,12,12,False,55122.333333333336,10.66128671379416
+2024,02,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,253848.41666666666,12,12,False,,
+2025,02,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,267520.25,12,12,False,253848.41666666666,5.385825727361571
+2024,03,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,67362.33333333333,12,12,False,,
+2025,03,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,73042.41666666667,12,12,False,67362.33333333333,8.4321356643426
+2024,04,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,412680.8333333333,12,12,False,,
+2025,04,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,437112.3333333333,12,12,False,412680.8333333333,5.920192562048565
+2024,05,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,110337.66666666667,12,12,False,,
+2025,05,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,118505.58333333333,12,12,False,110337.66666666667,7.4026548806240156
+2024,06,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,258161.25,12,12,False,,
+2025,06,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,273515.0,12,12,False,258161.25,5.947348798473828
+2024,08,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,355424.1666666667,12,12,False,,
+2025,08,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,375985.1666666667,12,12,False,355424.1666666667,5.784918958333818
+2024,09,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,63807.166666666664,12,12,False,,
+2025,09,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,68116.75,12,12,False,63807.166666666664,6.754074124379983
+2024,10,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,131828.41666666666,12,12,False,,
+2025,10,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,141328.25,12,12,False,131828.41666666666,7.206210598246088
+2024,11,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,339409.25,12,12,False,,
+2025,11,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,353845.5,12,12,False,339409.25,4.253346071151576
+2024,12,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,259384.33333333334,12,12,False,,
+2025,12,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,274229.25,12,12,False,259384.33333333334,5.7231354245244725
+2024,13,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,624840.75,12,12,False,,
+2025,13,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,661379.1666666666,12,12,False,624840.75,5.847636644483667
+2024,14,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,357433.25,12,12,False,,
+2025,14,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,377620.3333333333,12,12,False,357433.25,5.647791114378231
+2024,15,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,4671712.833333333,12,12,False,,
+2025,15,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,4895482.5,12,12,False,4671712.833333333,4.789884880552564
+2024,16,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,227141.83333333334,12,12,False,,
+2025,16,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,239442.41666666666,12,12,False,227141.83333333334,5.415375561965319
+2024,17,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,34298.916666666664,12,12,False,,
+2025,17,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,36886.666666666664,12,12,False,34298.916666666664,7.544698933639782
+2024,18,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,76972.16666666667,12,12,False,,
+2025,18,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,80104.33333333333,12,12,False,76972.16666666667,4.069219826214221
+2024,19,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,44788.583333333336,12,12,False,,
+2025,19,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,47043.666666666664,12,12,False,44788.583333333336,5.034951243155339
+2024,20,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,545174.6666666666,12,12,False,,
+2025,20,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,573820.0833333334,12,12,False,545174.6666666666,5.254355790560106
+2024,21,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,196404.0,12,12,False,,
+2025,21,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,207722.33333333334,12,12,False,196404.0,5.762781477634538
+2024,22,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,195839.83333333334,12,12,False,,
+2025,22,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,205923.91666666666,12,12,False,195839.83333333334,5.149148241037094
+2024,23,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,115110.0,12,12,False,,
+2025,23,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,119904.0,12,12,False,115110.0,4.16471201459474
+2024,24,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,55289.25,12,12,False,,
+2025,24,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,57985.666666666664,12,12,False,55289.25,4.876927552221577
+2024,25,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,130983.08333333333,12,12,False,,
+2025,25,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,138954.5,12,12,False,130983.08333333333,6.085836784266685
+2024,PE,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,9608366.666666666,12,12,False,,
+2025,PE,BCRP_SPP_AFILIADOS,BCRP,Afiliados activos del SPP,afiliados,promedio,departamental,10111832.166666666,12,12,False,9608366.666666666,5.239865603241611
+2024,01,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1173.0775881432721,12,12,False,,
+2025,01,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1185.2890794438404,12,12,False,1173.0775881432721,1.0409789961034477
+2024,02,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1060.3720954964429,12,12,False,,
+2025,02,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1153.7147960987236,12,12,False,1060.3720954964429,8.802825064778762
+2024,03,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,635.7870842792141,12,12,False,,
+2025,03,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,601.9063237941206,12,12,False,635.7870842792141,-5.328947586833078
+2024,04,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,2675.935534798947,12,12,False,,
+2025,04,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,2806.6359628303344,12,12,False,2675.935534798947,4.884289114281937
+2024,05,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,943.623265003654,12,12,False,,
+2025,05,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1105.1524461838526,12,12,False,943.623265003654,17.11797357810727
+2024,06,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1628.6941401296197,12,12,False,,
+2025,06,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1701.8060974828634,12,12,False,1628.6941401296197,4.488992472670472
+2024,08,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1260.4742785520434,12,12,False,,
+2025,08,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1324.7718697525404,12,12,False,1260.4742785520434,5.101063329460254
+2024,09,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,524.9319856269761,12,12,False,,
+2025,09,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,506.37171996958784,12,12,False,524.9319856269761,-3.5357467568336465
+2024,10,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1472.4543866074944,12,12,False,,
+2025,10,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1605.1699369846178,12,12,False,1472.4543866074944,9.013219803901528
+2024,11,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,3717.8714715838883,12,12,False,,
+2025,11,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,4044.3996695317546,12,12,False,3717.8714715838883,8.782665039487192
+2024,12,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1921.6200022501205,12,12,False,,
+2025,12,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1984.5111459189204,12,12,False,1921.6200022501205,3.272818954588197
+2024,13,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,5945.716737068267,12,12,False,,
+2025,13,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,6387.701826812092,12,12,False,5945.716737068267,7.433672159124072
+2024,14,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1918.0930923389146,12,12,False,,
+2025,14,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,2148.745098374447,12,12,False,1918.0930923389146,12.025068384677628
+2024,15,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,8253.870987455686,12,12,False,,
+2025,15,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,8534.596540559442,12,12,False,8253.870987455686,3.4011381269516416
+2024,16,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,767.8722209491762,12,12,False,,
+2025,16,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,750.6785536235096,12,12,False,767.8722209491762,-2.2391313107294364
+2024,17,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,191.93979735372875,12,12,False,,
+2025,17,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,195.59579590005848,12,12,False,191.93979735372875,1.9047631584147462
+2024,18,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,154.09489230168435,12,12,False,,
+2025,18,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,158.126235453815,12,12,False,154.09489230168435,2.616143268550508
+2024,19,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,532.3593626063924,12,12,False,,
+2025,19,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,550.5080113158155,12,12,False,532.3593626063924,3.4090973098638733
+2024,20,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1978.3313802413916,12,12,False,,
+2025,20,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,1992.15733242126,12,12,False,1978.3313802413916,0.6988693763823051
+2024,21,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,2244.450546043445,12,12,False,,
+2025,21,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,2103.6837142766312,12,12,False,2244.450546043445,-6.271772484136918
+2024,22,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,2467.5349264393153,12,12,False,,
+2025,22,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,2500.027881261027,12,12,False,2467.5349264393153,1.3168184358224755
+2024,23,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,390.4182582882554,12,12,False,,
+2025,23,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,892.8037626859131,12,12,False,390.4182582882554,128.67879350732977
+2024,24,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,200.99552160765046,12,12,False,,
+2025,24,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,177.69903098217748,12,12,False,200.99552160765046,-11.590552087497985
+2024,25,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,712.1396986115407,12,12,False,,
+2025,25,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,748.1562898747992,12,12,False,712.1396986115407,5.057517693997404
+2024,PE,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,42772.659253777114,12,12,False,,
+2025,PE,MIDAGRI_VBP,MIDAGRI,Valor bruto de la producción agropecuaria,millones S/ constantes,suma,departamental,45160.20912153215,12,12,False,42772.659253777114,5.581953307109844
+2024,01,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,980.9149209105377,12,12,False,,
+2025,01,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,990.7897734149686,12,12,False,980.9149209105377,1.0066981645324047
+2024,02,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,763.7189163062045,12,12,False,,
+2025,02,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,848.4898124193817,12,12,False,763.7189163062045,11.099750746410631
+2024,03,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,536.4776147643781,12,12,False,,
+2025,03,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,504.27751586802685,12,12,False,536.4776147643781,-6.002132802967674
+2024,04,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1445.352570734458,12,12,False,,
+2025,04,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1501.6275836008952,12,12,False,1445.352570734458,3.893514565642686
+2024,05,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,735.7869559759337,12,12,False,,
+2025,05,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,854.2201684485736,12,12,False,735.7869559759337,16.096128303273936
+2024,06,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1057.9132604962258,12,12,False,,
+2025,06,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1081.4380743181437,12,12,False,1057.9132604962258,2.223699683174707
+2024,08,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,878.9674858551513,12,12,False,,
+2025,08,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,909.9950297298383,12,12,False,878.9674858551513,3.5299990470637477
+2024,09,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,440.6037574761842,12,12,False,,
+2025,09,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,423.4156993755031,12,12,False,440.6037574761842,-3.9010239493044274
+2024,10,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1099.3944232110448,12,12,False,,
+2025,10,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1236.0837646891973,12,12,False,1099.3944232110448,12.43314852179427
+2024,11,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,2401.4668392115836,12,12,False,,
+2025,11,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,2722.9438673800782,12,12,False,2401.4668392115836,13.386694453546454
+2024,12,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1664.8118128362598,12,12,False,,
+2025,12,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1725.5507080689624,12,12,False,1664.8118128362598,3.648394056576554
+2024,13,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,3890.6129454306915,12,12,False,,
+2025,13,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,4231.595197981074,12,12,False,3890.6129454306915,8.764229629957088
+2024,14,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1704.9314003247205,12,12,False,,
+2025,14,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1929.879251365597,12,12,False,1704.9314003247205,13.193953199409258
+2024,15,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1913.3182262519833,12,12,False,,
+2025,15,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1821.7848391547177,12,12,False,1913.3182262519833,-4.784012708464669
+2024,16,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,615.200616688318,12,12,False,,
+2025,16,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,597.2949893392919,12,12,False,615.200616688318,-2.910534687922406
+2024,17,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,114.8997979379095,12,12,False,,
+2025,17,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,117.911556573766,12,12,False,114.8997979379095,2.6212044667685452
+2024,18,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,119.29840330044586,12,12,False,,
+2025,18,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,121.98117835434333,12,12,False,119.29840330044586,2.24879376393754
+2024,19,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,421.1147961820446,12,12,False,,
+2025,19,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,435.2766999957865,12,12,False,421.1147961820446,3.362955645856669
+2024,20,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1656.4518880215787,12,12,False,,
+2025,20,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1663.097710803693,12,12,False,1656.4518880215787,0.401208319430979
+2024,21,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1610.2183664603092,12,12,False,,
+2025,21,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,1454.795573741621,12,12,False,1610.2183664603092,-9.652280458106377
+2024,22,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,2157.4678463780792,12,12,False,,
+2025,22,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,2180.2695059940447,12,12,False,2157.4678463780792,1.056871352879929
+2024,23,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,236.41033567370783,12,12,False,,
+2025,23,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,735.0750717431922,12,12,False,236.41033567370783,210.93186752957305
+2024,24,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,190.85263001666377,12,12,False,,
+2025,24,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,167.70071646148915,12,12,False,190.85263001666377,-12.130780462995538
+2024,25,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,603.3060272999464,12,12,False,,
+2025,25,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,636.6760450467584,12,12,False,603.3060272999464,5.531192502113247
+2024,PE,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,27239.49183774436,12,12,False,,
+2025,PE,MIDAGRI_VBP_AGRICOLA,MIDAGRI,VBP agrícola,millones S/ constantes,suma,departamental,28892.170333868948,12,12,False,27239.49183774436,6.067214858371761
+2024,01,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,192.1626672327344,12,12,False,,
+2025,01,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,194.4993060288719,12,12,False,192.1626672327344,1.2159691732981148
+2024,02,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,296.6531791902384,12,12,False,,
+2025,02,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,305.2249836793417,12,12,False,296.6531791902384,2.889503666369375
+2024,03,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,99.30946951483602,12,12,False,,
+2025,03,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,97.62880792609363,12,12,False,99.30946951483602,-1.6923477659814945
+2024,04,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,1230.582964064489,12,12,False,,
+2025,04,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,1305.0083792294388,12,12,False,1230.582964064489,6.047980293756883
+2024,05,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,207.8363090277203,12,12,False,,
+2025,05,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,250.9322777352791,12,12,False,207.8363090277203,20.735534088902075
+2024,06,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,570.7808796333935,12,12,False,,
+2025,06,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,620.3680231647196,12,12,False,570.7808796333935,8.687597167441098
+2024,08,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,381.5067926968922,12,12,False,,
+2025,08,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,414.776840022702,12,12,False,381.5067926968922,8.720695925391531
+2024,09,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,84.32822815079197,12,12,False,,
+2025,09,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,82.9560205940848,12,12,False,84.32822815079197,-1.6272220901563883
+2024,10,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,373.0599633964497,12,12,False,,
+2025,10,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,369.08617229542097,12,12,False,373.0599633964497,-1.0651883050783906
+2024,11,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,1316.4046323723046,12,12,False,,
+2025,11,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,1321.4558021516764,12,12,False,1316.4046323723046,0.383709511130248
+2024,12,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,256.8081894138609,12,12,False,,
+2025,12,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,258.960437849958,12,12,False,256.8081894138609,0.8380762471046577
+2024,13,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,2055.1037916375753,12,12,False,,
+2025,13,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,2156.1066288310176,12,12,False,2055.1037916375753,4.914731684328211
+2024,14,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,213.16169201419407,12,12,False,,
+2025,14,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,218.86584700884998,12,12,False,213.16169201419407,2.6759756599586737
+2024,15,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,6340.552761203705,12,12,False,,
+2025,15,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,6712.811701404724,12,12,False,6340.552761203705,5.871080238915138
+2024,16,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,152.67160426085817,12,12,False,,
+2025,16,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,153.38356428421784,12,12,False,152.67160426085817,0.4663342779468005
+2024,17,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,77.03999941581925,12,12,False,,
+2025,17,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,77.68423932629246,12,12,False,77.03999941581925,0.8362408039438662
+2024,18,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,34.79648900123854,12,12,False,,
+2025,18,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,36.14505709947169,12,12,False,34.79648900123854,3.8755866955000773
+2024,19,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,111.24456642434791,12,12,False,,
+2025,19,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,115.23131132002891,12,12,False,111.24456642434791,3.5837659526429144
+2024,20,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,321.87949221981313,12,12,False,,
+2025,20,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,329.05962161756673,12,12,False,321.87949221981313,2.230688680486126
+2024,21,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,634.2321795831355,12,12,False,,
+2025,21,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,648.8881405350104,12,12,False,634.2321795831355,2.3108195111619656
+2024,22,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,310.0670800612365,12,12,False,,
+2025,22,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,319.7583752669822,12,12,False,310.0670800612365,3.125547931057948
+2024,23,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,154.00792261454762,12,12,False,,
+2025,23,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,157.72869094272082,12,12,False,154.00792261454762,2.4159590396434005
+2024,24,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,10.142891590986721,12,12,False,,
+2025,24,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,9.998314520688332,12,12,False,10.142891590986721,-1.4254028942482733
+2024,25,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,108.8336713115941,12,12,False,,
+2025,25,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,111.48024482804095,12,12,False,108.8336713115941,2.431759844680448
+2024,PE,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,15533.167416032764,12,12,False,,
+2025,PE,MIDAGRI_VBP_PECUARIO,MIDAGRI,VBP pecuario,millones S/ constantes,suma,departamental,16268.038787663198,12,12,False,15533.167416032764,4.730982110396398
+2024,01,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,38.5,12,12,False,,
+2025,01,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,28.272727272727273,11,12,True,38.5,-26.564344746162927
+2024,02,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,21034.083333333332,12,12,False,,
+2025,02,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,20857.0,11,12,True,21034.083333333332,-0.841887571362343
+2024,03,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,13944.416666666666,12,12,False,,
+2025,03,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,15687.272727272728,11,12,True,13944.416666666666,12.498594256526063
+2024,04,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,33660.5,12,12,False,,
+2025,04,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,39688.27272727273,11,12,True,33660.5,17.90755552434673
+2024,05,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,7023.583333333333,12,12,False,,
+2025,05,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,7602.818181818182,11,12,True,7023.583333333333,8.246999017379775
+2024,06,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,13978.5,12,12,False,,
+2025,06,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,17721.363636363636,11,12,True,13978.5,26.775860330962796
+2024,08,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,11016.916666666666,12,12,False,,
+2025,08,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,11930.0,11,12,True,11016.916666666666,8.288011618495794
+2024,09,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,4836.166666666667,12,12,False,,
+2025,09,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,5649.727272727273,11,12,True,4836.166666666667,16.82242697854235
+2024,10,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,2757.1666666666665,12,12,False,,
+2025,10,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,3039.2727272727275,11,12,True,2757.1666666666665,10.231737675369445
+2024,11,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,18404.0,12,12,False,,
+2025,11,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,20582.727272727272,11,12,True,18404.0,11.838335539704815
+2024,12,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,19337.333333333332,12,12,False,,
+2025,12,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,19567.727272727272,11,12,True,19337.333333333332,1.1914462838409579
+2024,13,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,21601.083333333332,12,12,False,,
+2025,13,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,23027.454545454544,11,12,True,21601.083333333332,6.603239245506409
+2024,14,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,38.5,12,12,False,,
+2025,14,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,50.81818181818182,11,12,True,38.5,31.99527744982291
+2024,15,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,15788.416666666666,12,12,False,,
+2025,15,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,17859.454545454544,11,12,True,15788.416666666666,13.1174513728179
+2024,16,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,136.08333333333334,12,12,False,,
+2025,16,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,16.454545454545453,11,12,True,136.08333333333334,-87.9084785392195
+2024,17,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,1109.6666666666667,12,12,False,,
+2025,17,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,1301.7272727272727,11,12,True,1109.6666666666667,17.307954886807387
+2024,18,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,20265.25,12,12,False,,
+2025,18,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,23908.0,11,12,True,20265.25,17.975351895486114
+2024,19,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,15198.916666666666,12,12,False,,
+2025,19,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,14917.818181818182,11,12,True,15198.916666666666,-1.849463952026087
+2024,20,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,2972.5,12,12,False,,
+2025,20,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,3124.6363636363635,11,12,True,2972.5,5.11812829727043
+2024,21,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,7285.833333333333,12,12,False,,
+2025,21,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,7458.181818181818,11,12,True,7285.833333333333,2.3655287866656938
+2024,22,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,62.333333333333336,12,12,False,,
+2025,22,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,86.9090909090909,11,12,True,62.333333333333336,39.42634905201749
+2024,23,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,6067.5,12,12,False,,
+2025,23,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,6285.090909090909,11,12,True,6067.5,3.586170730793725
+2024,24,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,1.3333333333333333,12,12,False,,
+2025,24,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,0.09090909090909091,11,12,True,1.3333333333333333,-93.18181818181817
+2024,25,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,3.4166666666666665,12,12,False,,
+2025,25,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,33.36363636363637,11,12,True,3.4166666666666665,876.4966740576497
+2024,PE,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,236562.0,12,12,False,,
+2025,PE,MINEM_EMPLEO_MINERO,MINEM,Empleo directo en minería,trabajadores,promedio,departamental,260424.45454545456,11,12,True,236562.0,10.087188367300982
+2024,01,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,3.3333333333333335,12,12,False,,
+2025,01,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,2.1818181818181817,11,12,True,3.3333333333333335,-34.545454545454554
+2024,02,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1174.5,12,12,False,,
+2025,02,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1226.7272727272727,11,12,True,1174.5,4.446766515732037
+2024,03,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1274.5833333333333,12,12,False,,
+2025,03,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1539.7272727272727,11,12,True,1274.5833333333333,20.80240126006718
+2024,04,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,2106.6666666666665,12,12,False,,
+2025,04,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,2755.909090909091,11,12,True,2106.6666666666665,30.81846950517837
+2024,05,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,251.0,12,12,False,,
+2025,05,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,279.54545454545456,11,12,True,251.0,11.372691053965966
+2024,06,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1400.1666666666667,12,12,False,,
+2025,06,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1721.909090909091,11,12,True,1400.1666666666667,22.978866152297893
+2024,08,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1132.75,12,12,False,,
+2025,08,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1316.090909090909,11,12,True,1132.75,16.18546979394473
+2024,09,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,310.5,12,12,False,,
+2025,09,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,367.09090909090907,11,12,True,310.5,18.225735617039952
+2024,10,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,277.1666666666667,12,12,False,,
+2025,10,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,328.27272727272725,11,12,True,277.1666666666667,18.438747061717574
+2024,11,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1356.6666666666667,12,12,False,,
+2025,11,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1496.2727272727273,11,12,True,1356.6666666666667,10.290373017645727
+2024,12,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1557.9166666666667,12,12,False,,
+2025,12,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1641.0,11,12,True,1557.9166666666667,5.332976731746442
+2024,13,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1100.4166666666667,12,12,False,,
+2025,13,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1063.6363636363637,11,12,True,1100.4166666666667,-3.3423978520532804
+2024,14,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,9.666666666666666,12,12,False,,
+2025,14,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,15.727272727272727,11,12,True,9.666666666666666,62.69592476489028
+2024,15,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1207.8333333333333,12,12,False,,
+2025,15,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1324.6363636363637,11,12,True,1207.8333333333333,9.670459249595464
+2024,16,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,128.5,12,12,False,,
+2025,16,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,8.090909090909092,11,12,True,128.5,-93.70357269189954
+2024,17,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,146.83333333333334,12,12,False,,
+2025,17,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,175.27272727272728,11,12,True,146.83333333333334,19.36848622433185
+2024,18,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,2094.0,12,12,False,,
+2025,18,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,2552.0,11,12,True,2094.0,21.872015281757395
+2024,19,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1126.6666666666667,12,12,False,,
+2025,19,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1121.2727272727273,11,12,True,1126.6666666666667,-0.4787520172135684
+2024,20,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,264.3333333333333,12,12,False,,
+2025,20,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,288.3636363636364,11,12,True,264.3333333333333,9.090909090909104
+2024,21,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,635.4166666666666,12,12,False,,
+2025,21,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,676.7272727272727,11,12,True,635.4166666666666,6.501341281669171
+2024,22,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,1.0,12,12,False,,
+2025,22,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,4.363636363636363,11,12,True,1.0,336.3636363636363
+2024,23,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,393.1666666666667,12,12,False,,
+2025,23,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,463.45454545454544,11,12,True,393.1666666666667,17.877374850668602
+2024,24,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,0.08333333333333333,12,12,False,,
+2025,24,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,0.0,11,12,True,0.08333333333333333,-100.0
+2024,25,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,0.5833333333333334,12,12,False,,
+2025,25,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,5.2727272727272725,11,12,True,0.5833333333333334,803.8961038961038
+2024,PE,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,17953.75,12,12,False,,
+2025,PE,MINEM_EMPLEO_MINERO_MUJERES,MINEM,Empleo directo en minería: mujeres,trabajadoras,promedio,departamental,20373.545454545456,11,12,True,17953.75,13.477938896027041

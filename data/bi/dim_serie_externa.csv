@@ -1,0 +1,14 @@
+serie_id,fuente,familia,serie,unidad,frecuencia,regla_anual,codigo_api,ambito,descripcion,cita
+BCRP_SPP_AFILIADOS,BCRP,spp_afiliados,Afiliados activos del SPP,afiliados,M,promedio,RD13716DM…RD13744DM,departamental,Afiliados activos del Sistema Privado de Pensiones por departamento. Aproxima la formalización laboral acumulada (no son cotizantes y excluye la ONP).,BCRP · BCRPData (API)
+BCRP_CREDITO_DIRECTO,BCRP,credito_directo,Crédito directo al sector privado,millones S/,M,cierre,RD13562DM…RD13637DM,departamental,"Crédito directo del sistema financiero al sector privado por departamento, saldo a fin de periodo (total MN+ME).",BCRP · BCRPData (API)
+BCRP_DEPOSITOS,BCRP,depositos,Depósitos en el sistema financiero,millones S/,M,cierre,RD13640DM…RD13715DM,departamental,"Depósitos en el sistema financiero por departamento, saldo a fin de periodo (total MN+ME).",BCRP · BCRPData (API)
+BCRP_PN01273PM,BCRP,macro_nacional,Inflación 12 meses (IPC Lima),%,M,cierre,PN01273PM,nacional,Inflación 12 meses (IPC Lima),BCRP · BCRPData (API)
+BCRP_PD04722MM,BCRP,macro_nacional,Tasa de referencia BCRP,%,M,promedio,PD04722MM,nacional,Tasa de referencia BCRP,BCRP · BCRPData (API)
+BCRP_PN01207PM,BCRP,macro_nacional,Tipo de cambio interbancario promedio,S/ por US$,M,promedio,PN01207PM,nacional,Tipo de cambio interbancario promedio,BCRP · BCRPData (API)
+BCRP_PN01728AM,BCRP,macro_nacional,"PBI, variación % interanual",var. %,M,promedio,PN01728AM,nacional,"PBI, variación % interanual",BCRP · BCRPData (API)
+BCRP_PN31879GM,BCRP,macro_nacional,Puestos de trabajo formales,miles,M,promedio,PN31879GM,nacional,Puestos de trabajo formales,BCRP · BCRPData (API)
+MINEM_EMPLEO_MINERO,MINEM,empleo_minero,Empleo directo en minería,trabajadores,M,promedio,,departamental,Trabajadores en unidades mineras (Tabla 10 del Boletín Estadístico Minero); promedio de los meses publicados.,MINEM · Boletín Estadístico Minero
+MINEM_EMPLEO_MINERO_MUJERES,MINEM,empleo_minero,Empleo directo en minería: mujeres,trabajadoras,M,promedio,,departamental,Trabajadoras en unidades mineras (Tabla 10 del BEM).,MINEM · Boletín Estadístico Minero
+MIDAGRI_VBP,MIDAGRI,vbp,Valor bruto de la producción agropecuaria,millones S/ constantes,M,suma,,departamental,VBP agrícola + pecuario a precios constantes; suma de los meses.,MIDAGRI · SIEA
+MIDAGRI_VBP_AGRICOLA,MIDAGRI,vbp,VBP agrícola,millones S/ constantes,M,suma,,departamental,VBP del subsector agrícola.,MIDAGRI · SIEA
+MIDAGRI_VBP_PECUARIO,MIDAGRI,vbp,VBP pecuario,millones S/ constantes,M,suma,,departamental,VBP del subsector pecuario.,MIDAGRI · SIEA

@@ -1,0 +1,37 @@
+test,tabla,tipo,severidad,estado,filas_fallidas,detalle,ejecutado_en,run_id
+"unique(anio, mes, llave_panel)",indicadores_empleo.silver.epen_personas,unique,error,PASA,0,,2026-12-06 03:38:44.171805,71358119985509
+"not_null(factor, estrato, upm, geo_publicado, sexo, grupo_edad, nivel_educativo, area)",indicadores_empleo.silver.epen_personas,not_null,error,PASA,0,,2026-12-06 03:38:44.858809,71358119985509
+accepted_values(geo_publicado),indicadores_empleo.silver.epen_personas,accepted_values,error,PASA,0,"valores permitidos: '01', '02', '03', '04', '05', '06', '08', '09', '10', '11', '12', '13', '14', '15_1', '15_2', '16', '17', '18', '19', '20', '21', '22', '23', '24', '25'",2026-12-06 03:38:45.523656,71358119985509
+accepted_values(ocup300),indicadores_empleo.silver.epen_personas,accepted_values,error,PASA,0,"valores permitidos: 1, 2, 3, 4",2026-12-06 03:38:46.180028,71358119985509
+"rango(factor en [0.0001, 100000])",indicadores_empleo.silver.epen_personas,rango,error,PASA,0,filtro: TRUE,2026-12-06 03:38:46.832207,71358119985509
+"rango(edad en [14, 120])",indicadores_empleo.silver.epen_personas,rango,error,PASA,0,filtro: TRUE,2026-12-06 03:38:47.397722,71358119985509
+cada año del alcance tiene al menos 200 000 personas del universo,indicadores_empleo.silver.epen_personas,expresion,error,PASA,0,,2026-12-06 03:38:48.222600,71358119985509
+"cuarentena EPEN <= 0,5 % del universo por año",indicadores_empleo.silver.epen_cuarentena,expresion,error,PASA,0,,2026-12-06 03:38:49.109035,71358119985509
+"ocupados con recodificación laboral completa (categoría, tamaño, rama)",indicadores_empleo.silver.epen_personas,expresion,aviso,PASA,0,"las celdas sin dato quedan fuera de esa desagregación, no del total",2026-12-06 03:38:49.827368,71358119985509
+"unique(anio, id_geo, id_indicador, clave_categoria)",indicadores_empleo.gold.fct_empleo_departamental,unique,error,PASA,0,,2026-12-06 03:38:50.640295,71358119985509
+"not_null(anio, id_geo, id_indicador, clave_categoria, valor, n_muestra, confiabilidad)",indicadores_empleo.gold.fct_empleo_departamental,not_null,error,PASA,0,,2026-12-06 03:38:51.311638,71358119985509
+relationships(id_geo -> indicadores_empleo.gold.dim_geografia.id_geo),indicadores_empleo.gold.fct_empleo_departamental,relationships,error,PASA,0,,2026-12-06 03:38:52.128232,71358119985509
+relationships(id_indicador -> indicadores_empleo.gold.dim_indicador.id_indicador),indicadores_empleo.gold.fct_empleo_departamental,relationships,error,PASA,0,,2026-12-06 03:38:53.165006,71358119985509
+relationships(clave_categoria -> indicadores_empleo.gold.dim_categoria.clave_categoria),indicadores_empleo.gold.fct_empleo_departamental,relationships,error,PASA,0,,2026-12-06 03:38:54.075894,71358119985509
+relationships(anio -> indicadores_empleo.gold.dim_anio.anio),indicadores_empleo.gold.fct_empleo_departamental,relationships,error,PASA,0,,2026-12-06 03:38:54.929823,71358119985509
+accepted_values(confiabilidad),indicadores_empleo.gold.fct_empleo_departamental,accepted_values,error,PASA,0,"valores permitidos: 'confiable', 'referencial', 'suprimido'",2026-12-06 03:38:55.763584,71358119985509
+"rango(valor en [0, 100])",indicadores_empleo.gold.fct_empleo_departamental,rango,error,PASA,0,filtro: id_indicador LIKE 'TASA_%',2026-12-06 03:38:56.542627,71358119985509
+"rango(cv en [0, 200])",indicadores_empleo.gold.fct_empleo_departamental,rango,error,PASA,0,filtro: cv IS NOT NULL,2026-12-06 03:38:57.141441,71358119985509
+tasa de actividad + tasa de inactividad = 100,indicadores_empleo.gold.fct_empleo_departamental,expresion,error,PASA,0,,2026-12-06 03:38:57.865572,71358119985509
+PEA <= PET en cada celda,indicadores_empleo.gold.fct_empleo_departamental,expresion,error,PASA,0,,2026-12-06 03:38:58.705119,71358119985509
+PET nacional = suma de los 25 dominios publicados,indicadores_empleo.gold.fct_empleo_departamental,expresion,error,PASA,0,,2026-12-06 03:38:59.437211,71358119985509
+Lima con Callao (15) = Lima Metropolitana (15_1) + Lima región (15_2),indicadores_empleo.gold.fct_empleo_departamental,expresion,error,PASA,0,,2026-12-06 03:39:00.161978,71358119985509
+cobertura: cada año × dominio × indicador tiene su fila total,indicadores_empleo.gold.fct_empleo_departamental,expresion,error,PASA,0,,2026-12-06 03:39:00.902345,71358119985509
+regla de publicación aplicada (n < 30 o CV > 30 ⇔ suprimido),indicadores_empleo.gold.fct_empleo_departamental,expresion,error,PASA,0,,2026-12-06 03:39:01.601828,71358119985509
+los 24 departamentos del mapa tienen puesto en la tasa de informalidad total,indicadores_empleo.gold.fct_empleo_departamental,expresion,error,PASA,0,,2026-12-06 03:39:02.322820,71358119985509
+totales de nivel publicables (Nacional y departamentos),indicadores_empleo.gold.fct_empleo_departamental,expresion,aviso,PASA,0,,2026-12-06 03:39:02.998802,71358119985509
+"contraste EPEN 2025 vs referencia DuckDB (tasas ±0,005 pp, niveles ±10, CV ±0,02)",indicadores_empleo.gold.fct_empleo_departamental,expresion,error,PASA,0,27 dominios de referencia,2026-12-06 03:39:04.531303,71358119985509
+BCRP: 26 series por familia regional (25 departamentos + total),indicadores_empleo.silver.bcrp_mensual,expresion,error,PASA,0,,2026-12-06 03:39:05.497400,71358119985509
+"BCRP: frescura, cada serie con al menos 10 meses con dato en 2025",indicadores_empleo.silver.bcrp_mensual,expresion,aviso,PASA,0,,2026-12-06 03:39:06.158400,71358119985509
+"rango(valor en [0, 1000000000.0])",indicadores_empleo.silver.bcrp_mensual,rango,error,PASA,0,filtro: valor IS NOT NULL AND familia <> 'macro_nacional',2026-12-06 03:39:06.769141,71358119985509
+MINEM: suma de departamentos = fila TOTAL publicada en cada boletín,indicadores_empleo.silver.minem_empleo_mensual,expresion,error,PASA,0,,2026-12-06 03:39:07.431070,71358119985509
+MINEM: al menos 11 boletines por año,indicadores_empleo.silver.minem_empleo_mensual,expresion,aviso,PASA,0,,2026-12-06 03:39:08.152524,71358119985509
+"MIDAGRI: VBP anual cuadra con el control (2024 = 42 772,66; 2025 = 45 160,21)",indicadores_empleo.silver.midagri_vbp_mensual,expresion,error,PASA,0,,2026-12-06 03:39:09.005965,71358119985509
+relationships(id_serie -> indicadores_empleo.gold.dim_serie_externa.id_serie),indicadores_empleo.gold.fct_contexto_anual,relationships,error,PASA,0,,2026-12-06 03:39:10.075805,71358119985509
+relationships(id_geo -> indicadores_empleo.gold.dim_geografia.id_geo),indicadores_empleo.gold.fct_contexto_anual,relationships,error,PASA,0,,2026-12-06 03:39:10.946800,71358119985509
+cuarentena externa solo con motivos esperados (notas al pie del BEM),indicadores_empleo.silver.externas_cuarentena,expresion,aviso,PASA,0,,2026-12-06 03:39:11.594772,71358119985509
