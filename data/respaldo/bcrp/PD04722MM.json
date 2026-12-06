@@ -1,0 +1,166 @@
+{
+ "grupo": "PD04722MM",
+ "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PD04722MM/json/2024-1/2025-12/esp",
+ "codigos": [
+  "PD04722MM"
+ ],
+ "extraido_en": "2026-12-06T02:49:49+00:00",
+ "sha256": "2662363a7374e96da296c64f4f5befe0e35635e87fb0ca9f15b4fd0c34e576da",
+ "payload": {
+  "config": {
+   "title": "Tasas de interés del Banco Central de Reserva",
+   "series": [
+    {
+     "name": "Tasas de interés del Banco Central de Reserva - Tasa de Referencia de la Política Monetaria",
+     "dec": "2"
+    }
+   ]
+  },
+  "periods": [
+   {
+    "name": "Ene.2024",
+    "values": [
+     "6.5"
+    ]
+   },
+   {
+    "name": "Feb.2024",
+    "values": [
+     "6.25"
+    ]
+   },
+   {
+    "name": "Mar.2024",
+    "values": [
+     "6.25"
+    ]
+   },
+   {
+    "name": "Abr.2024",
+    "values": [
+     "6"
+    ]
+   },
+   {
+    "name": "May.2024",
+    "values": [
+     "5.75"
+    ]
+   },
+   {
+    "name": "Jun.2024",
+    "values": [
+     "5.75"
+    ]
+   },
+   {
+    "name": "Jul.2024",
+    "values": [
+     "5.75"
+    ]
+   },
+   {
+    "name": "Ago.2024",
+    "values": [
+     "5.5"
+    ]
+   },
+   {
+    "name": "Sep.2024",
+    "values": [
+     "5.25"
+    ]
+   },
+   {
+    "name": "Oct.2024",
+    "values": [
+     "5.25"
+    ]
+   },
+   {
+    "name": "Nov.2024",
+    "values": [
+     "5"
+    ]
+   },
+   {
+    "name": "Dic.2024",
+    "values": [
+     "5"
+    ]
+   },
+   {
+    "name": "Ene.2025",
+    "values": [
+     "4.75"
+    ]
+   },
+   {
+    "name": "Feb.2025",
+    "values": [
+     "4.75"
+    ]
+   },
+   {
+    "name": "Mar.2025",
+    "values": [
+     "4.75"
+    ]
+   },
+   {
+    "name": "Abr.2025",
+    "values": [
+     "4.75"
+    ]
+   },
+   {
+    "name": "May.2025",
+    "values": [
+     "4.5"
+    ]
+   },
+   {
+    "name": "Jun.2025",
+    "values": [
+     "4.5"
+    ]
+   },
+   {
+    "name": "Jul.2025",
+    "values": [
+     "4.5"
+    ]
+   },
+   {
+    "name": "Ago.2025",
+    "values": [
+     "4.5"
+    ]
+   },
+   {
+    "name": "Sep.2025",
+    "values": [
+     "4.25"
+    ]
+   },
+   {
+    "name": "Oct.2025",
+    "values": [
+     "4.25"
+    ]
+   },
+   {
+    "name": "Nov.2025",
+    "values": [
+     "4.25"
+    ]
+   },
+   {
+    "name": "Dic.2025",
+    "values": [
+     "4.25"
+    ]
+   }
+  ]
+ }
+}

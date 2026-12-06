@@ -1,0 +1,166 @@
+{
+ "grupo": "PN01207PM",
+ "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01207PM/json/2024-1/2025-12/esp",
+ "codigos": [
+  "PN01207PM"
+ ],
+ "extraido_en": "2026-12-06T02:49:50+00:00",
+ "sha256": "a3e02b84799f9daeb8934b6920bc5e56a514ddd371edb381e5046434a74a9350",
+ "payload": {
+  "config": {
+   "title": "Tipo de cambio - promedio del periodo (S/ por US$)",
+   "series": [
+    {
+     "name": "Tipo de cambio - promedio del periodo (S/ por US$) - Interbancario - Promedio",
+     "dec": "3"
+    }
+   ]
+  },
+  "periods": [
+   {
+    "name": "Ene.2024",
+    "values": [
+     "3.74074285714286"
+    ]
+   },
+   {
+    "name": "Feb.2024",
+    "values": [
+     "3.8279380952381"
+    ]
+   },
+   {
+    "name": "Mar.2024",
+    "values": [
+     "3.70898947368421"
+    ]
+   },
+   {
+    "name": "Abr.2024",
+    "values": [
+     "3.71503181818182"
+    ]
+   },
+   {
+    "name": "May.2024",
+    "values": [
+     "3.73172727272727"
+    ]
+   },
+   {
+    "name": "Jun.2024",
+    "values": [
+     "3.7867052631579"
+    ]
+   },
+   {
+    "name": "Jul.2024",
+    "values": [
+     "3.764135"
+    ]
+   },
+   {
+    "name": "Ago.2024",
+    "values": [
+     "3.74185"
+    ]
+   },
+   {
+    "name": "Sep.2024",
+    "values": [
+     "3.7689619047619"
+    ]
+   },
+   {
+    "name": "Oct.2024",
+    "values": [
+     "3.75436363636364"
+    ]
+   },
+   {
+    "name": "Nov.2024",
+    "values": [
+     "3.779135"
+    ]
+   },
+   {
+    "name": "Dic.2024",
+    "values": [
+     "3.73553684210526"
+    ]
+   },
+   {
+    "name": "Ene.2025",
+    "values": [
+     "3.74692272727273"
+    ]
+   },
+   {
+    "name": "Feb.2025",
+    "values": [
+     "3.69685"
+    ]
+   },
+   {
+    "name": "Mar.2025",
+    "values": [
+     "3.65248571428571"
+    ]
+   },
+   {
+    "name": "Abr.2025",
+    "values": [
+     "3.70003"
+    ]
+   },
+   {
+    "name": "May.2025",
+    "values": [
+     "3.65991428571429"
+    ]
+   },
+   {
+    "name": "Jun.2025",
+    "values": [
+     "3.60219523809524"
+    ]
+   },
+   {
+    "name": "Jul.2025",
+    "values": [
+     "3.556945"
+    ]
+   },
+   {
+    "name": "Ago.2025",
+    "values": [
+     "3.542385"
+    ]
+   },
+   {
+    "name": "Sep.2025",
+    "values": [
+     "3.50180454545455"
+    ]
+   },
+   {
+    "name": "Oct.2025",
+    "values": [
+     "3.41322727272727"
+    ]
+   },
+   {
+    "name": "Nov.2025",
+    "values": [
+     "3.37263"
+    ]
+   },
+   {
+    "name": "Dic.2025",
+    "values": [
+     "3.36686315789474"
+    ]
+   }
+  ]
+ }
+}

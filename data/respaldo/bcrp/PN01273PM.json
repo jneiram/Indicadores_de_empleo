@@ -1,0 +1,166 @@
+{
+ "grupo": "PN01273PM",
+ "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01273PM/json/2024-1/2025-12/esp",
+ "codigos": [
+  "PN01273PM"
+ ],
+ "extraido_en": "2026-12-06T02:49:48+00:00",
+ "sha256": "dfd6f0789071dc0bef2dac23680721997127e06cef5846a2bc502ed681d39902",
+ "payload": {
+  "config": {
+   "title": "Índice de precios Lima Metropolitana (var% 12 meses)",
+   "series": [
+    {
+     "name": "Índice de precios Lima Metropolitana (var% 12 meses) - IPC",
+     "dec": "2"
+    }
+   ]
+  },
+  "periods": [
+   {
+    "name": "Ene.2024",
+    "values": [
+     "3.02392174826855"
+    ]
+   },
+   {
+    "name": "Feb.2024",
+    "values": [
+     "3.29406696032184"
+    ]
+   },
+   {
+    "name": "Mar.2024",
+    "values": [
+     "3.04504592593905"
+    ]
+   },
+   {
+    "name": "Abr.2024",
+    "values": [
+     "2.42207617792805"
+    ]
+   },
+   {
+    "name": "May.2024",
+    "values": [
+     "2.00493835958688"
+    ]
+   },
+   {
+    "name": "Jun.2024",
+    "values": [
+     "2.28538225698791"
+    ]
+   },
+   {
+    "name": "Jul.2024",
+    "values": [
+     "2.1276637869709"
+    ]
+   },
+   {
+    "name": "Ago.2024",
+    "values": [
+     "2.03409700303861"
+    ]
+   },
+   {
+    "name": "Sep.2024",
+    "values": [
+     "1.77501053596859"
+    ]
+   },
+   {
+    "name": "Oct.2024",
+    "values": [
+     "2.00918040984485"
+    ]
+   },
+   {
+    "name": "Nov.2024",
+    "values": [
+     "2.27199072148831"
+    ]
+   },
+   {
+    "name": "Dic.2024",
+    "values": [
+     "1.96630270142824"
+    ]
+   },
+   {
+    "name": "Ene.2025",
+    "values": [
+     "1.85158283440667"
+    ]
+   },
+   {
+    "name": "Feb.2025",
+    "values": [
+     "1.4773290589483"
+    ]
+   },
+   {
+    "name": "Mar.2025",
+    "values": [
+     "1.27718026977924"
+    ]
+   },
+   {
+    "name": "Abr.2025",
+    "values": [
+     "1.65183401740204"
+    ]
+   },
+   {
+    "name": "May.2025",
+    "values": [
+     "1.68666289219268"
+    ]
+   },
+   {
+    "name": "Jun.2025",
+    "values": [
+     "1.69370904576716"
+    ]
+   },
+   {
+    "name": "Jul.2025",
+    "values": [
+     "1.6888009685144"
+    ]
+   },
+   {
+    "name": "Ago.2025",
+    "values": [
+     "1.10633077531991"
+    ]
+   },
+   {
+    "name": "Sep.2025",
+    "values": [
+     "1.35839342135424"
+    ]
+   },
+   {
+    "name": "Oct.2025",
+    "values": [
+     "1.35177475650182"
+    ]
+   },
+   {
+    "name": "Nov.2025",
+    "values": [
+     "1.36861256988846"
+    ]
+   },
+   {
+    "name": "Dic.2025",
+    "values": [
+     "1.50879973918667"
+    ]
+   }
+  ]
+ }
+}

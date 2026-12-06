@@ -1,0 +1,166 @@
+{
+ "grupo": "PN31879GM",
+ "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN31879GM/json/2024-1/2025-12/esp",
+ "codigos": [
+  "PN31879GM"
+ ],
+ "extraido_en": "2026-12-06T02:49:53+00:00",
+ "sha256": "be3902ef55e3d270ec4f85011df59bb1d9c4f141e994be468913370acc68312d",
+ "payload": {
+  "config": {
+   "title": "Puestos de trabajo e ingresos del sector formal",
+   "series": [
+    {
+     "name": "Puestos de trabajo e ingresos del sector formal - Puestos de trabajo del sector formal total (miles)",
+     "dec": "1"
+    }
+   ]
+  },
+  "periods": [
+   {
+    "name": "Ene.2024",
+    "values": [
+     "5613.194"
+    ]
+   },
+   {
+    "name": "Feb.2024",
+    "values": [
+     "5576.099"
+    ]
+   },
+   {
+    "name": "Mar.2024",
+    "values": [
+     "5913.187"
+    ]
+   },
+   {
+    "name": "Abr.2024",
+    "values": [
+     "6048.883"
+    ]
+   },
+   {
+    "name": "May.2024",
+    "values": [
+     "5787.823"
+    ]
+   },
+   {
+    "name": "Jun.2024",
+    "values": [
+     "5732.89"
+    ]
+   },
+   {
+    "name": "Jul.2024",
+    "values": [
+     "5830.433"
+    ]
+   },
+   {
+    "name": "Ago.2024",
+    "values": [
+     "5888.577"
+    ]
+   },
+   {
+    "name": "Sep.2024",
+    "values": [
+     "6040.662"
+    ]
+   },
+   {
+    "name": "Oct.2024",
+    "values": [
+     "6156.617"
+    ]
+   },
+   {
+    "name": "Nov.2024",
+    "values": [
+     "6174.697"
+    ]
+   },
+   {
+    "name": "Dic.2024",
+    "values": [
+     "6130.299"
+    ]
+   },
+   {
+    "name": "Ene.2025",
+    "values": [
+     "5901.872"
+    ]
+   },
+   {
+    "name": "Feb.2025",
+    "values": [
+     "5851.453"
+    ]
+   },
+   {
+    "name": "Mar.2025",
+    "values": [
+     "6375.741"
+    ]
+   },
+   {
+    "name": "Abr.2025",
+    "values": [
+     "6349.322"
+    ]
+   },
+   {
+    "name": "May.2025",
+    "values": [
+     "6018.961"
+    ]
+   },
+   {
+    "name": "Jun.2025",
+    "values": [
+     "6010.772"
+    ]
+   },
+   {
+    "name": "Jul.2025",
+    "values": [
+     "6100.133"
+    ]
+   },
+   {
+    "name": "Ago.2025",
+    "values": [
+     "6192.023"
+    ]
+   },
+   {
+    "name": "Sep.2025",
+    "values": [
+     "6315.966"
+    ]
+   },
+   {
+    "name": "Oct.2025",
+    "values": [
+     "6371.509"
+    ]
+   },
+   {
+    "name": "Nov.2025",
+    "values": [
+     "6410.271"
+    ]
+   },
+   {
+    "name": "Dic.2025",
+    "values": [
+     "6388.756"
+    ]
+   }
+  ]
+ }
+}

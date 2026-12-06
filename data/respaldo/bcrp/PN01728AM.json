@@ -1,0 +1,166 @@
+{
+ "grupo": "PN01728AM",
+ "url": "https://estadisticas.bcrp.gob.pe/estadisticas/series/api/PN01728AM/json/2024-1/2025-12/esp",
+ "codigos": [
+  "PN01728AM"
+ ],
+ "extraido_en": "2026-12-06T02:49:51+00:00",
+ "sha256": "8af93e16e14729d83ff648d529da96584a5fd14a276f792073639ba2084a6b82",
+ "payload": {
+  "config": {
+   "title": "Producto bruto interno y demanda interna (variación porcentual interanual)",
+   "series": [
+    {
+     "name": "Producto bruto interno y demanda interna (variación porcentual interanual) - PBI",
+     "dec": "1"
+    }
+   ]
+  },
+  "periods": [
+   {
+    "name": "Ene.2024",
+    "values": [
+     "1.83097461976354"
+    ]
+   },
+   {
+    "name": "Feb.2024",
+    "values": [
+     "3.16241000807473"
+    ]
+   },
+   {
+    "name": "Mar.2024",
+    "values": [
+     "-0.409690120959002"
+    ]
+   },
+   {
+    "name": "Abr.2024",
+    "values": [
+     "5.52986981371346"
+    ]
+   },
+   {
+    "name": "May.2024",
+    "values": [
+     "5.70691310837814"
+    ]
+   },
+   {
+    "name": "Jun.2024",
+    "values": [
+     "0.370585322038706"
+    ]
+   },
+   {
+    "name": "Jul.2024",
+    "values": [
+     "4.85868197288225"
+    ]
+   },
+   {
+    "name": "Ago.2024",
+    "values": [
+     "3.97028100948149"
+    ]
+   },
+   {
+    "name": "Sep.2024",
+    "values": [
+     "3.49053235679599"
+    ]
+   },
+   {
+    "name": "Oct.2024",
+    "values": [
+     "3.83110341773776"
+    ]
+   },
+   {
+    "name": "Nov.2024",
+    "values": [
+     "4.38200682962149"
+    ]
+   },
+   {
+    "name": "Dic.2024",
+    "values": [
+     "5.06622215564914"
+    ]
+   },
+   {
+    "name": "Ene.2025",
+    "values": [
+     "4.4027625589255"
+    ]
+   },
+   {
+    "name": "Feb.2025",
+    "values": [
+     "2.85490258499941"
+    ]
+   },
+   {
+    "name": "Mar.2025",
+    "values": [
+     "4.83136832902594"
+    ]
+   },
+   {
+    "name": "Abr.2025",
+    "values": [
+     "1.37360856440445"
+    ]
+   },
+   {
+    "name": "May.2025",
+    "values": [
+     "1.99405690930769"
+    ]
+   },
+   {
+    "name": "Jun.2025",
+    "values": [
+     "5.05825667178262"
+    ]
+   },
+   {
+    "name": "Jul.2025",
+    "values": [
+     "3.67497218125243"
+    ]
+   },
+   {
+    "name": "Ago.2025",
+    "values": [
+     "2.60943417759279"
+    ]
+   },
+   {
+    "name": "Sep.2025",
+    "values": [
+     "4.50156057115484"
+    ]
+   },
+   {
+    "name": "Oct.2025",
+    "values": [
+     "4.28423757985883"
+    ]
+   },
+   {
+    "name": "Nov.2025",
+    "values": [
+     "1.64228899088562"
+    ]
+   },
+   {
+    "name": "Dic.2025",
+    "values": [
+     "4.07645787309945"
+    ]
+   }
+  ]
+ }
+}
