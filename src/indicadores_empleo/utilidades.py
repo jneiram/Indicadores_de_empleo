@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
@@ -83,3 +84,32 @@ def reemplazar_tabla(df, tabla: str, comentario: str | None = None) -> None:
     df.write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(tabla)
     if comentario:
         df.sparkSession.sql(f"COMMENT ON TABLE {tabla} IS '{comentario.replace(chr(39), chr(39) * 2)}'")
+
+
+def sentencias_sql(texto: str) -> list[tuple[str, str]]:
+    """Separa un archivo .sql en [(titulo, sentencia)].
+
+    Los comentarios `--` se descartan ANTES de cortar por `;` (un `;` dentro de un comentario no parte la
+    sentencia). El título es la línea `-- P<n>. ...` que precede a cada consulta («consulta» si no hay).
+    """
+    sentencias, titulos, lineas = [], [], []
+
+    def cerrar():
+        cuerpo = "\n".join(lineas).rstrip().rstrip(";").rstrip()
+        if cuerpo:
+            sentencias.append((" ".join(titulos) or "consulta", cuerpo))
+
+    for linea in texto.splitlines():
+        limpia = linea.strip()
+        if limpia.startswith("--"):
+            m = re.match(r"^--\s*(P\d+b?\..*)$", limpia)
+            if m:
+                titulos.append(m.group(1).strip())
+            continue
+        if limpia:
+            lineas.append(linea.rstrip())
+        if limpia.endswith(";"):
+            cerrar()
+            titulos, lineas = [], []
+    cerrar()
+    return sentencias

@@ -1,6 +1,6 @@
 -- Preguntas de negocio respondidas con una consulta sencilla sobre la capa BI.
 -- Se ejecutan en el notebook 05 (reemplazando ${catalogo}) o en el SQL Editor de Databricks.
--- Convenciones: tasas en %, variaciones de tasas en puntos porcentuales (pp); «†» = referencial (CV > 15 %).
+-- Convenciones: tasas en %, variaciones de tasas en puntos porcentuales (pp), «†» = referencial (CV > 15 %).
 
 -- P1. ¿Qué departamentos tienen la mayor y la menor tasa de empleo informal en 2025,
 --     y cuáles subieron o bajaron en el ranking frente a 2024?

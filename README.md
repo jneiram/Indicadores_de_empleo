@@ -154,7 +154,7 @@ BI** y Databricks envía un correo. Todo queda en `control.bitacora_calidad`.
 | volumen y frescura | ≥ 200 000 personas por año; cuarentena ≤ 0,5 %; 26 series por familia del BCRP; ≥ 10 meses con dato en el último año |
 | cuadre de fuentes | MINEM: suma de departamentos = fila TOTAL del boletín; MIDAGRI: VBP anual = total de control |
 
-Además, `tests/` tiene **67 pruebas unitarias** (pytest) del parseo del BCRP, los lectores de Excel, los parámetros y el respaldo.
+Además, `tests/` tiene **71 pruebas unitarias** (pytest) del parseo del BCRP, los lectores de Excel, los parámetros, el respaldo y la lectura del SQL de preguntas.
 
 ### Problemas encontrados en las fuentes y cómo se resolvieron
 
@@ -206,7 +206,7 @@ databricks bundle deploy && databricks bundle run indicadores_empleo_pipeline
 ```bash
 python -m venv .venv && .venv\Scripts\activate      # en Linux/Mac: source .venv/bin/activate
 pip install -r requirements-dev.txt
-python -m pytest                                     # 67 pruebas, sin Spark ni red
+python -m pytest                                     # 71 pruebas, sin Spark ni red
 python scripts/descargar_respaldo_bcrp.py 2024-1 2025-12   # (opcional) regenerar el respaldo del BCRP
 ```
 
@@ -242,6 +242,9 @@ Departamentos y Contexto externo) sobre los CSV de la capa BI. El proyecto fuent
 
 - **El cómputo serverless no admite `.cache()`.** El estimador recalculaba el agregado por UPM una vez por indicador; se
   resolvió materializándolo en una tabla Delta temporal.
+- **Spark no distingue mayúsculas en los nombres de columna.** El primer despliegue de gold falló con `AMBIGUOUS_REFERENCE`
+  porque el total por UPM (`y_es_pet`) y el total de la celda (`Y_es_pet`) eran, para Spark, la misma columna en el join.
+  Se renombraron a `tot_y_*` / `tot_n_*`; la prueba local con pandas/DuckDB no lo detectaba.
 - **Ninguna fuente se confía a ciegas:** el orden de series del BCRP, la fecha del BEM y el tamaño del CSV de la EPEN rompieron
   supuestos razonables. Cada uno quedó cubierto por un test.
 - **Validar contra una referencia independiente** (DuckDB, fuera de Spark) fue lo que dio confianza en el estimador de varianza.

@@ -12,7 +12,6 @@
 
 # COMMAND ----------
 
-import re
 import sys
 from pathlib import Path
 
@@ -20,7 +19,7 @@ RAIZ = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "indica
 sys.path.insert(0, str(RAIZ / "src"))
 
 from indicadores_empleo.entorno import Contexto  # noqa: E402
-from indicadores_empleo.utilidades import registrar_paso  # noqa: E402
+from indicadores_empleo.utilidades import registrar_paso, sentencias_sql  # noqa: E402
 
 ctx = Contexto.crear(dbutils, RAIZ)  # noqa: F821
 print(ctx.resumen())
@@ -155,10 +154,6 @@ registrar_paso(spark, ctx.t("control", "bitacora_ejecuciones"), ctx.run_id, "05_
 # COMMAND ----------
 
 texto = (RAIZ / "sql" / "preguntas_negocio.sql").read_text(encoding="utf-8").replace("${catalogo}", C)
-for bloque in [b.strip() for b in texto.split(";") if b.strip()]:
-    titulo = " ".join(re.findall(r"^-- (P\d+b?\..*)$", bloque, flags=re.MULTILINE)) or "consulta"
-    consulta = "\n".join(linea for linea in bloque.splitlines() if not linea.strip().startswith("--"))
-    if not consulta.strip():
-        continue
+for titulo, consulta in sentencias_sql(texto):
     print(f"\n{titulo}")
     spark.sql(consulta).show(30, truncate=False)
