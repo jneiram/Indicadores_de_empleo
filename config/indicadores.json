@@ -1,0 +1,121 @@
+{
+  "indicadores": [
+    {
+      "id": "PET",
+      "nombre": "Población en edad de trabajar (PET)",
+      "nombre_corto": "PET",
+      "tipo": "nivel",
+      "unidad": "personas",
+      "numerador": "es_pet",
+      "denominador": null,
+      "escala": 1,
+      "orden": 1,
+      "definicion": "Personas de 14 y más años residentes (OCUP300 en 1-4), con factor anual.",
+      "desagregaciones": [
+        "total",
+        "sexo",
+        "grupo_edad",
+        "nivel_educativo",
+        "area"
+      ]
+    },
+    {
+      "id": "PEA",
+      "nombre": "Población económicamente activa (PEA)",
+      "nombre_corto": "PEA",
+      "tipo": "nivel",
+      "unidad": "personas",
+      "numerador": "es_pea",
+      "denominador": null,
+      "escala": 1,
+      "orden": 2,
+      "definicion": "Ocupados + desocupados abiertos (OCUP300 en 1-2).",
+      "desagregaciones": [
+        "total",
+        "sexo",
+        "grupo_edad",
+        "nivel_educativo",
+        "area"
+      ]
+    },
+    {
+      "id": "TASA_ACTIVIDAD",
+      "nombre": "Tasa de actividad",
+      "nombre_corto": "T. actividad",
+      "tipo": "tasa",
+      "unidad": "%",
+      "numerador": "es_pea",
+      "denominador": "es_pet",
+      "escala": 100,
+      "orden": 3,
+      "definicion": "PEA / PET × 100.",
+      "desagregaciones": [
+        "total",
+        "sexo",
+        "grupo_edad",
+        "nivel_educativo",
+        "area"
+      ]
+    },
+    {
+      "id": "TASA_OCUPACION",
+      "nombre": "Tasa de ocupación",
+      "nombre_corto": "T. ocupación",
+      "tipo": "tasa",
+      "unidad": "%",
+      "numerador": "es_ocupado",
+      "denominador": "es_pea",
+      "escala": 100,
+      "orden": 4,
+      "definicion": "PEA ocupada / PEA × 100 (convención EPEN-INEI; el complemento es la tasa de desempleo).",
+      "desagregaciones": [
+        "total",
+        "sexo",
+        "grupo_edad",
+        "nivel_educativo",
+        "area"
+      ]
+    },
+    {
+      "id": "TASA_INACTIVIDAD",
+      "nombre": "Tasa de inactividad",
+      "nombre_corto": "T. inactividad",
+      "tipo": "tasa",
+      "unidad": "%",
+      "numerador": "es_inactivo",
+      "denominador": "es_pet",
+      "escala": 100,
+      "orden": 5,
+      "definicion": "Población inactiva (OCUP300 en 3-4) / PET × 100 = 100 − tasa de actividad.",
+      "desagregaciones": [
+        "total",
+        "sexo",
+        "grupo_edad",
+        "nivel_educativo",
+        "area"
+      ]
+    },
+    {
+      "id": "TASA_INFORMALIDAD",
+      "nombre": "Tasa de empleo informal",
+      "nombre_corto": "T. empleo informal",
+      "tipo": "tasa",
+      "unidad": "%",
+      "numerador": "es_informal",
+      "denominador": "es_ocupado",
+      "escala": 100,
+      "orden": 6,
+      "definicion": "Ocupados con empleo informal (Informal_P = 1) / PEA ocupada × 100.",
+      "desagregaciones": [
+        "total",
+        "sexo",
+        "grupo_edad",
+        "nivel_educativo",
+        "area",
+        "categoria_ocupacion",
+        "tamano_empresa",
+        "rama"
+      ]
+    }
+  ]
+}

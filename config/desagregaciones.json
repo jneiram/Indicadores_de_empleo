@@ -1,0 +1,182 @@
+{
+  "desagregaciones": [
+    {
+      "id": "total",
+      "nombre": "Total",
+      "orden": 0,
+      "columna": null,
+      "categorias": [
+        {
+          "codigo": "0",
+          "nombre": "Total",
+          "orden": 0
+        }
+      ]
+    },
+    {
+      "id": "sexo",
+      "nombre": "Sexo",
+      "orden": 1,
+      "columna": "sexo",
+      "categorias": [
+        {
+          "codigo": "1",
+          "nombre": "Hombre",
+          "orden": 1
+        },
+        {
+          "codigo": "2",
+          "nombre": "Mujer",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "grupo_edad",
+      "nombre": "Grupo de edad",
+      "orden": 2,
+      "columna": "grupo_edad",
+      "categorias": [
+        {
+          "codigo": "1",
+          "nombre": "De 14 a 24 años",
+          "orden": 1
+        },
+        {
+          "codigo": "2",
+          "nombre": "De 25 a 44 años",
+          "orden": 2
+        },
+        {
+          "codigo": "3",
+          "nombre": "De 45 y más años",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "nivel_educativo",
+      "nombre": "Nivel educativo",
+      "orden": 3,
+      "columna": "nivel_educativo",
+      "categorias": [
+        {
+          "codigo": "1",
+          "nombre": "Primaria 1/",
+          "orden": 1
+        },
+        {
+          "codigo": "2",
+          "nombre": "Secundaria",
+          "orden": 2
+        },
+        {
+          "codigo": "3",
+          "nombre": "Superior",
+          "orden": 3
+        }
+      ],
+      "nota": "1/ Primaria incluye sin nivel, educación inicial y básica especial."
+    },
+    {
+      "id": "area",
+      "nombre": "Área de residencia",
+      "orden": 4,
+      "columna": "area",
+      "categorias": [
+        {
+          "codigo": "1",
+          "nombre": "Urbana",
+          "orden": 1
+        },
+        {
+          "codigo": "2",
+          "nombre": "Rural",
+          "orden": 2
+        }
+      ]
+    },
+    {
+      "id": "categoria_ocupacion",
+      "nombre": "Categoría de ocupación",
+      "orden": 5,
+      "columna": "categoria_ocupacion",
+      "solo_ocupados": true,
+      "categorias": [
+        {
+          "codigo": "1",
+          "nombre": "Independiente",
+          "orden": 1
+        },
+        {
+          "codigo": "2",
+          "nombre": "Dependiente",
+          "orden": 2
+        },
+        {
+          "codigo": "3",
+          "nombre": "Trabajador familiar no remunerado",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "tamano_empresa",
+      "nombre": "Tamaño de empresa",
+      "orden": 6,
+      "columna": "tamano_empresa",
+      "solo_ocupados": true,
+      "categorias": [
+        {
+          "codigo": "1",
+          "nombre": "De 1 a 10 trabajadores",
+          "orden": 1
+        },
+        {
+          "codigo": "2",
+          "nombre": "De 11 a 50 trabajadores",
+          "orden": 2
+        },
+        {
+          "codigo": "3",
+          "nombre": "De 51 y más trabajadores",
+          "orden": 3
+        }
+      ]
+    },
+    {
+      "id": "rama",
+      "nombre": "Rama de actividad",
+      "orden": 7,
+      "columna": "rama",
+      "solo_ocupados": true,
+      "categorias": [
+        {
+          "codigo": "5",
+          "nombre": "Agricultura, pesca y minería",
+          "orden": 1
+        },
+        {
+          "codigo": "1",
+          "nombre": "Manufactura",
+          "orden": 2
+        },
+        {
+          "codigo": "2",
+          "nombre": "Construcción",
+          "orden": 3
+        },
+        {
+          "codigo": "3",
+          "nombre": "Comercio",
+          "orden": 4
+        },
+        {
+          "codigo": "4",
+          "nombre": "Servicios",
+          "orden": 5
+        }
+      ]
+    }
+  ]
+}

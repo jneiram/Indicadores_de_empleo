@@ -1,0 +1,356 @@
+{
+  "descripcion": "Dominios geográficos del tablero. 'publicado' = los 25 dominios que publica el INEI (Lima se divide en dos); 'unidad_mapa' = 24 polígonos (Lima incluye Callao), que es la unidad para unir fuentes externas.",
+  "dominios": [
+    {
+      "id_geo": "PE",
+      "ccdd": null,
+      "nombre": "Nacional",
+      "nivel": "nacional",
+      "orden": 0,
+      "publicado": true,
+      "unidad_mapa": false,
+      "nombre_mapa": null,
+      "ccdd_externos": [
+        "00"
+      ]
+    },
+    {
+      "id_geo": "01",
+      "ccdd": "01",
+      "nombre": "Amazonas",
+      "nivel": "departamento",
+      "orden": 1,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Amazonas",
+      "ccdd_externos": [
+        "01"
+      ]
+    },
+    {
+      "id_geo": "02",
+      "ccdd": "02",
+      "nombre": "Áncash",
+      "nivel": "departamento",
+      "orden": 2,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Áncash",
+      "ccdd_externos": [
+        "02"
+      ]
+    },
+    {
+      "id_geo": "03",
+      "ccdd": "03",
+      "nombre": "Apurímac",
+      "nivel": "departamento",
+      "orden": 3,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Apurímac",
+      "ccdd_externos": [
+        "03"
+      ]
+    },
+    {
+      "id_geo": "04",
+      "ccdd": "04",
+      "nombre": "Arequipa",
+      "nivel": "departamento",
+      "orden": 4,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Arequipa",
+      "ccdd_externos": [
+        "04"
+      ]
+    },
+    {
+      "id_geo": "05",
+      "ccdd": "05",
+      "nombre": "Ayacucho",
+      "nivel": "departamento",
+      "orden": 5,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Ayacucho",
+      "ccdd_externos": [
+        "05"
+      ]
+    },
+    {
+      "id_geo": "06",
+      "ccdd": "06",
+      "nombre": "Cajamarca",
+      "nivel": "departamento",
+      "orden": 6,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Cajamarca",
+      "ccdd_externos": [
+        "06"
+      ]
+    },
+    {
+      "id_geo": "08",
+      "ccdd": "08",
+      "nombre": "Cusco",
+      "nivel": "departamento",
+      "orden": 7,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Cusco",
+      "ccdd_externos": [
+        "08"
+      ]
+    },
+    {
+      "id_geo": "09",
+      "ccdd": "09",
+      "nombre": "Huancavelica",
+      "nivel": "departamento",
+      "orden": 8,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Huancavelica",
+      "ccdd_externos": [
+        "09"
+      ]
+    },
+    {
+      "id_geo": "10",
+      "ccdd": "10",
+      "nombre": "Huánuco",
+      "nivel": "departamento",
+      "orden": 9,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Huánuco",
+      "ccdd_externos": [
+        "10"
+      ]
+    },
+    {
+      "id_geo": "11",
+      "ccdd": "11",
+      "nombre": "Ica",
+      "nivel": "departamento",
+      "orden": 10,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Ica",
+      "ccdd_externos": [
+        "11"
+      ]
+    },
+    {
+      "id_geo": "12",
+      "ccdd": "12",
+      "nombre": "Junín",
+      "nivel": "departamento",
+      "orden": 11,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Junín",
+      "ccdd_externos": [
+        "12"
+      ]
+    },
+    {
+      "id_geo": "13",
+      "ccdd": "13",
+      "nombre": "La Libertad",
+      "nivel": "departamento",
+      "orden": 12,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "La Libertad",
+      "ccdd_externos": [
+        "13"
+      ]
+    },
+    {
+      "id_geo": "14",
+      "ccdd": "14",
+      "nombre": "Lambayeque",
+      "nivel": "departamento",
+      "orden": 13,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Lambayeque",
+      "ccdd_externos": [
+        "14"
+      ]
+    },
+    {
+      "id_geo": "15_1",
+      "ccdd": "15",
+      "nombre": "Lima Metropolitana y Prov. Const. Callao",
+      "nivel": "departamento",
+      "orden": 14,
+      "publicado": true,
+      "unidad_mapa": false,
+      "nombre_mapa": null,
+      "ccdd_externos": [],
+      "nota": "Incluye la Provincia Constitucional del Callao (DIVISION_LIMA = 1)."
+    },
+    {
+      "id_geo": "15_2",
+      "ccdd": "15",
+      "nombre": "Lima región",
+      "nivel": "departamento",
+      "orden": 15,
+      "publicado": true,
+      "unidad_mapa": false,
+      "nombre_mapa": null,
+      "ccdd_externos": [],
+      "nota": "Provincias de Lima: Barranca, Cajatambo, Canta, Cañete, Huaral, Huarochirí, Huaura, Oyón y Yauyos (DIVISION_LIMA = 2)."
+    },
+    {
+      "id_geo": "16",
+      "ccdd": "16",
+      "nombre": "Loreto",
+      "nivel": "departamento",
+      "orden": 16,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Loreto",
+      "ccdd_externos": [
+        "16"
+      ]
+    },
+    {
+      "id_geo": "17",
+      "ccdd": "17",
+      "nombre": "Madre de Dios",
+      "nivel": "departamento",
+      "orden": 17,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Madre de Dios",
+      "ccdd_externos": [
+        "17"
+      ]
+    },
+    {
+      "id_geo": "18",
+      "ccdd": "18",
+      "nombre": "Moquegua",
+      "nivel": "departamento",
+      "orden": 18,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Moquegua",
+      "ccdd_externos": [
+        "18"
+      ]
+    },
+    {
+      "id_geo": "19",
+      "ccdd": "19",
+      "nombre": "Pasco",
+      "nivel": "departamento",
+      "orden": 19,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Pasco",
+      "ccdd_externos": [
+        "19"
+      ]
+    },
+    {
+      "id_geo": "20",
+      "ccdd": "20",
+      "nombre": "Piura",
+      "nivel": "departamento",
+      "orden": 20,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Piura",
+      "ccdd_externos": [
+        "20"
+      ]
+    },
+    {
+      "id_geo": "21",
+      "ccdd": "21",
+      "nombre": "Puno",
+      "nivel": "departamento",
+      "orden": 21,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Puno",
+      "ccdd_externos": [
+        "21"
+      ]
+    },
+    {
+      "id_geo": "22",
+      "ccdd": "22",
+      "nombre": "San Martín",
+      "nivel": "departamento",
+      "orden": 22,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "San Martín",
+      "ccdd_externos": [
+        "22"
+      ]
+    },
+    {
+      "id_geo": "23",
+      "ccdd": "23",
+      "nombre": "Tacna",
+      "nivel": "departamento",
+      "orden": 23,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Tacna",
+      "ccdd_externos": [
+        "23"
+      ]
+    },
+    {
+      "id_geo": "24",
+      "ccdd": "24",
+      "nombre": "Tumbes",
+      "nivel": "departamento",
+      "orden": 24,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Tumbes",
+      "ccdd_externos": [
+        "24"
+      ]
+    },
+    {
+      "id_geo": "25",
+      "ccdd": "25",
+      "nombre": "Ucayali",
+      "nivel": "departamento",
+      "orden": 25,
+      "publicado": true,
+      "unidad_mapa": true,
+      "nombre_mapa": "Ucayali",
+      "ccdd_externos": [
+        "25"
+      ]
+    },
+    {
+      "id_geo": "15",
+      "ccdd": "15",
+      "nombre": "Lima (incluye Callao)",
+      "nivel": "departamento_mapa",
+      "orden": 90,
+      "publicado": false,
+      "unidad_mapa": true,
+      "nombre_mapa": "Lima",
+      "ccdd_externos": [
+        "15",
+        "07"
+      ],
+      "nota": "Agregado de Lima Metropolitana, Callao y Lima región. Solo para el mapa y para unir fuentes externas."
+    }
+  ]
+}

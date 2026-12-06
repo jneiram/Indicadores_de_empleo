@@ -1,0 +1,33 @@
+[project]
+name = "indicadores-de-empleo"
+version = "1.0.0"
+description = "ETL medallion en Databricks Free Edition: indicadores de empleo por departamento (EPEN-INEI 2024-2025) + contexto BCRP y fuentes externas, con salida en Power BI"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "requests==2.32.5",
+    "pandas==2.2.3",
+    "openpyxl==3.1.5",
+]
+
+[dependency-groups]
+# Lo que ya trae el cómputo serverless de Databricks (no se instala allí).
+databricks = [
+    "pyspark==4.0.0",
+    "databricks-sdk==0.67.0",
+]
+dev = [
+    "pytest==8.4.2",
+    "duckdb==1.5.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 130
+
+[tool.pylint.format]
+max-line-length = 130

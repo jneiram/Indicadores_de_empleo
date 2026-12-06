@@ -1,0 +1,50 @@
+# --- Material personal y de referencia del curso: NO se versiona ---
+apuntes.txt
+proyecto _final_pdf/
+proyecto_final_pdf/
+proyecto_ejemplo/
+
+# --- Datos crudos pesados ---
+# Los CSV anuales de la EPEN pesan ~118 MB (GitHub no acepta archivos > 100 MB).
+# Se versiona el .zip (~15 MB), que es lo que el pipeline aterriza en bronze.
+source/*.csv
+source/*.CSV
+*.sav
+
+# --- Secretos y configuración local ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.databrickscfg
+config/local*.yml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# --- Power BI: caché y ajustes locales del proyecto PBIP ---
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+**/.pbi/*.abf
+*.pbix.bak
+
+# --- Sistema / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+.vscode/
+.idea/
+
+# --- Databricks CLI / bundles ---
+.databricks/

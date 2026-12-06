@@ -1,0 +1,150 @@
+{
+  "descripcion": "Series del BCRP (API BCRPData, sin key). Las familias regionales se piden en una sola llamada y cada serie se identifica por el sufijo de departamento de su nombre (la API no respeta el orden pedido).",
+  "familias_regionales": [
+    {
+      "familia": "spp_afiliados",
+      "nombre": "Afiliados activos del SPP",
+      "unidad": "afiliados",
+      "frecuencia": "M",
+      "regla_anual": "promedio",
+      "descripcion": "Afiliados activos del Sistema Privado de Pensiones por departamento. Aproxima la formalización laboral acumulada (no son cotizantes y excluye la ONP).",
+      "codigos": {
+        "01": "RD13716DM",
+        "02": "RD13717DM",
+        "03": "RD13718DM",
+        "04": "RD13719DM",
+        "05": "RD13720DM",
+        "06": "RD13721DM",
+        "07": "RD13722DM",
+        "08": "RD13723DM",
+        "09": "RD13724DM",
+        "10": "RD13725DM",
+        "11": "RD13726DM",
+        "12": "RD13727DM",
+        "13": "RD13728DM",
+        "14": "RD13729DM",
+        "15": "RD13730DM",
+        "16": "RD13731DM",
+        "17": "RD13732DM",
+        "18": "RD13733DM",
+        "19": "RD13734DM",
+        "20": "RD13735DM",
+        "21": "RD13736DM",
+        "22": "RD13737DM",
+        "23": "RD13738DM",
+        "24": "RD13739DM",
+        "25": "RD13740DM",
+        "00": "RD13744DM"
+      }
+    },
+    {
+      "familia": "credito_directo",
+      "nombre": "Crédito directo al sector privado",
+      "unidad": "millones S/",
+      "frecuencia": "M",
+      "regla_anual": "cierre",
+      "descripcion": "Crédito directo del sistema financiero al sector privado por departamento, saldo a fin de periodo (total MN+ME).",
+      "codigos": {
+        "01": "RD13562DM",
+        "02": "RD13565DM",
+        "03": "RD13568DM",
+        "04": "RD13571DM",
+        "05": "RD13574DM",
+        "06": "RD13577DM",
+        "07": "RD13580DM",
+        "08": "RD13583DM",
+        "09": "RD13586DM",
+        "10": "RD13589DM",
+        "11": "RD13592DM",
+        "12": "RD13595DM",
+        "13": "RD13598DM",
+        "14": "RD13601DM",
+        "15": "RD13604DM",
+        "16": "RD13607DM",
+        "17": "RD13610DM",
+        "18": "RD13613DM",
+        "19": "RD13616DM",
+        "20": "RD13619DM",
+        "21": "RD13622DM",
+        "22": "RD13625DM",
+        "23": "RD13628DM",
+        "24": "RD13631DM",
+        "25": "RD13634DM",
+        "00": "RD13637DM"
+      }
+    },
+    {
+      "familia": "depositos",
+      "nombre": "Depósitos en el sistema financiero",
+      "unidad": "millones S/",
+      "frecuencia": "M",
+      "regla_anual": "cierre",
+      "descripcion": "Depósitos en el sistema financiero por departamento, saldo a fin de periodo (total MN+ME).",
+      "codigos": {
+        "01": "RD13640DM",
+        "02": "RD13643DM",
+        "03": "RD13646DM",
+        "04": "RD13649DM",
+        "05": "RD13652DM",
+        "06": "RD13655DM",
+        "07": "RD13658DM",
+        "08": "RD13661DM",
+        "09": "RD13664DM",
+        "10": "RD13667DM",
+        "11": "RD13670DM",
+        "12": "RD13673DM",
+        "13": "RD13676DM",
+        "14": "RD13679DM",
+        "15": "RD13682DM",
+        "16": "RD13685DM",
+        "17": "RD13688DM",
+        "18": "RD13691DM",
+        "19": "RD13694DM",
+        "20": "RD13697DM",
+        "21": "RD13700DM",
+        "22": "RD13703DM",
+        "23": "RD13706DM",
+        "24": "RD13709DM",
+        "25": "RD13712DM",
+        "00": "RD13715DM"
+      }
+    }
+  ],
+  "series_nacionales": [
+    {
+      "codigo": "PN01273PM",
+      "nombre": "Inflación 12 meses (IPC Lima)",
+      "unidad": "%",
+      "frecuencia": "M",
+      "regla_anual": "cierre"
+    },
+    {
+      "codigo": "PD04722MM",
+      "nombre": "Tasa de referencia BCRP",
+      "unidad": "%",
+      "frecuencia": "M",
+      "regla_anual": "promedio"
+    },
+    {
+      "codigo": "PN01207PM",
+      "nombre": "Tipo de cambio interbancario promedio",
+      "unidad": "S/ por US$",
+      "frecuencia": "M",
+      "regla_anual": "promedio"
+    },
+    {
+      "codigo": "PN01728AM",
+      "nombre": "PBI, variación % interanual",
+      "unidad": "var. %",
+      "frecuencia": "M",
+      "regla_anual": "promedio"
+    },
+    {
+      "codigo": "PN31879GM",
+      "nombre": "Puestos de trabajo formales",
+      "unidad": "miles",
+      "frecuencia": "M",
+      "regla_anual": "promedio"
+    }
+  ]
+}
