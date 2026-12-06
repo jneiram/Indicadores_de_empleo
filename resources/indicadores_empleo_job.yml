@@ -1,0 +1,81 @@
+# Workflow (Job) del pipeline. Es la misma definición que crea notebooks/99_desplegar_job.py.
+resources:
+  jobs:
+    indicadores_empleo_pipeline:
+      name: indicadores_empleo_pipeline
+      description: "ETL Indicadores de empleo por departamento: EPEN-INEI 2024-2025 + BCRP + MINEM + MIDAGRI"
+      max_concurrent_runs: 1
+      timeout_seconds: 14400
+      queue:
+        enabled: true
+      schedule:
+        quartz_cron_expression: "0 0 7 20 * ?"   # día 20 de cada mes, 07:00 hora de Lima
+        timezone_id: America/Lima
+        pause_status: UNPAUSED
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: anios
+          default: "2024,2025"
+        - name: modo_origen
+          default: auto
+        - name: bcrp_inicio
+          default: "2024-1"
+        - name: bcrp_fin
+          default: "2025-12"
+        - name: run_id
+          default: "{{job.run_id}}"
+      tags:
+        proyecto: indicadores_de_empleo
+        capa: medallion
+      tasks:
+        - task_key: 00_setup
+          notebook_task:
+            notebook_path: ../notebooks/00_setup.py
+          max_retries: 1
+          min_retry_interval_millis: 120000
+          timeout_seconds: 3600
+        - task_key: 01_bronze_ingesta
+          depends_on:
+            - task_key: 00_setup
+          notebook_task:
+            notebook_path: ../notebooks/01_bronze_ingesta.py
+          max_retries: 3
+          min_retry_interval_millis: 120000
+          retry_on_timeout: true
+          timeout_seconds: 3600
+        - task_key: 02_silver_limpieza
+          depends_on:
+            - task_key: 01_bronze_ingesta
+          notebook_task:
+            notebook_path: ../notebooks/02_silver_limpieza.py
+          max_retries: 1
+          min_retry_interval_millis: 120000
+          timeout_seconds: 3600
+        - task_key: 03_gold_modelo
+          depends_on:
+            - task_key: 02_silver_limpieza
+          notebook_task:
+            notebook_path: ../notebooks/03_gold_modelo.py
+          max_retries: 1
+          min_retry_interval_millis: 120000
+          timeout_seconds: 3600
+        - task_key: 04_calidad_datos
+          depends_on:
+            - task_key: 03_gold_modelo
+          notebook_task:
+            notebook_path: ../notebooks/04_calidad_datos.py
+          max_retries: 1
+          min_retry_interval_millis: 120000
+          timeout_seconds: 3600
+        - task_key: 05_capa_bi
+          depends_on:
+            - task_key: 04_calidad_datos
+          notebook_task:
+            notebook_path: ../notebooks/05_capa_bi.py
+          max_retries: 1
+          min_retry_interval_millis: 120000
+          timeout_seconds: 3600

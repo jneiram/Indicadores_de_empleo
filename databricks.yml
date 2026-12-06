@@ -1,0 +1,26 @@
+# Databricks Asset Bundle: despliegue del pipeline por línea de comandos (alternativa al notebook 99).
+#   databricks auth login --host https://<tu-workspace>.cloud.databricks.com   # credenciales fuera del repo
+#   databricks bundle validate
+#   databricks bundle deploy            # sube notebooks, src/, config/ y data/ y crea el Job
+#   databricks bundle run indicadores_empleo_pipeline
+bundle:
+  name: indicadores_de_empleo
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catálogo de Unity Catalog donde se crean bronze, silver, gold, bi y control
+    default: indicadores_empleo
+
+sync:
+  exclude:
+    - source/*.csv
+    - "**/__pycache__"
+    - powerbi/**
+
+targets:
+  dev:
+    mode: development
+    default: true
