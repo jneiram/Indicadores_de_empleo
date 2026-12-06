@@ -1,0 +1,535 @@
+cultureInfo es-PE
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "empleo.valor_texto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Valor (texto)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Valor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.variación_anual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Variación anual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Var. anual": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Variación anual": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.cv_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "CV %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CV %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.casos": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Casos"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Casos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.medida_elegida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Medida elegida"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Medida elegida": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.medida_elegida_foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Medida elegida foco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Medida elegida": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.valor_texto_foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Valor (texto) foco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Valor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Foco": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.variación_anual_foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Variación anual foco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Var. anual": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.cv__foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "CV % foco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "CV %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.casos_foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Casos foco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Casos": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.ic_inferior_foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "IC inferior foco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "IC 95 % inf.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.ic_superior_foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "IC superior foco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "IC 95 % sup.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.valor_foco": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Valor foco"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Valor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.mediana_departamental": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Mediana departamental"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Mediana": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.brecha_vs_mediana": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Brecha vs mediana"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Brecha": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.valor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "Valor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Valor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "empleo.ic_95__texto": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Empleo",
+			          "ConceptualProperty": "IC 95 % (texto)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "IC 95 %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "categoría.categoría": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Categoría",
+			          "ConceptualProperty": "Categoría"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Categoría": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "categoría.desagregación": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Categoría",
+			          "ConceptualProperty": "Desagregación"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Desagregación": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "indicador.indicador": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Indicador",
+			          "ConceptualProperty": "Indicador"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Indicador": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contexto_departamental.afiliados_spp_x100": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contexto departamental",
+			          "ConceptualProperty": "Afiliados SPP x100"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Afiliados SPP por 100 ocupados": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contexto_departamental.tasa_informalidad": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contexto departamental",
+			          "ConceptualProperty": "Tasa informalidad"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Tasa de empleo informal (%)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contexto_mensual.valor_externo_mensual": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contexto mensual",
+			          "ConceptualProperty": "Valor externo mensual"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Valor mensual": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "contexto_anual.valor_externo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Contexto anual",
+			          "ConceptualProperty": "Valor externo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Valor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

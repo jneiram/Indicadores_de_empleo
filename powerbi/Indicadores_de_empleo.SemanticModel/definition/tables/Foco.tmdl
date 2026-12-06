@@ -1,0 +1,35 @@
+/// Selector desconectado del departamento en foco (las tarjetas y el resaltado en carmín). Copia de Departamento sin relación con los hechos.
+table Foco
+	lineageTag: 460a5a2b-8752-40dd-b802-fef619868bc0
+
+	column 'ID foco'
+		dataType: string
+		isHidden
+		lineageTag: c33086ee-2d47-4850-83eb-aba28fb420e5
+		sourceColumn: departamento_id
+
+	/// Departamento que se destaca en las tarjetas y en carmín en el mapa y el ranking. Sin selección: Nacional.
+	column 'Departamento en foco'
+		dataType: string
+		lineageTag: bfeee57f-332c-4d53-a76d-4cab9fdb903b
+		sourceColumn: departamento
+		sortByColumn: 'Orden foco'
+
+	column 'Orden foco'
+		dataType: int64
+		isHidden
+		lineageTag: 5d621ec1-4792-49a2-b872-8209ab0fd8d9
+		summarizeBy: none
+		sourceColumn: departamento_orden
+
+	partition Foco = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("dim_departamento.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"departamento_id", "departamento", "departamento_orden"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"departamento_id", type text}, {"departamento", type text}, {"departamento_orden", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

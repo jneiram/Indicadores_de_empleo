@@ -247,8 +247,28 @@ Amazonas a 77,7 % en Moquegua). La excepción es Ica, donde la rama más informa
 
 ## 11. Power BI
 
-`powerbi/Indicadores_de_empleo.pbix` reproduce el tablero de análisis de referencia (Panel General, Desagregaciones,
-Departamentos y Contexto externo) sobre los CSV de la capa BI. El proyecto fuente (PBIP: TMDL + PBIR) está en `powerbi/`.
+`powerbi/Indicadores_de_empleo.pbix` reproduce el tablero de análisis de referencia sobre los CSV de la capa BI. El
+proyecto fuente, versionable, está en `powerbi/` en formato PBIP (modelo en TMDL y reporte en PBIR).
+
+| Página | Qué responde | Visuales |
+|---|---|---|
+| Panel General | ¿Dónde está el departamento en foco frente a los demás? | 4 tarjetas, mapa coroplético, ranking con cambio de puesto (▲/▼), matriz resumen |
+| Desagregaciones | ¿Cómo varía el indicador por sexo, edad, educación, rama…? | columnas por categoría, tabla con CV e IC 95 %, 2024 frente a 2025, matriz categoría × año |
+| Departamentos | ¿Qué departamentos están altos y subiendo? | dispersión nivel × variación, mapa de calor, foco frente a la mediana, ficha completa |
+| Contexto externo | ¿Qué contexto económico acompaña a la informalidad? | serie mensual del BCRP, barras de la serie departamental, informalidad × afiliados SPP |
+| Ficha (tooltip) | Cifras del departamento al pasar el cursor | valor, variación, casos, CV e IC 95 % |
+
+- **Filtros sincronizados** (selección única): año, indicador, departamento en foco, desagregación, categoría y medida
+  (valor, variación anual o CV). El departamento en foco se resalta en carmín en el mapa, el ranking y las dispersiones.
+- **Reglas de publicación visibles**: «—» no publicable (n < 30 o CV > 30 %) y «†» referencial (CV > 15 %); la precisión
+  (CV e IC 95 %) acompaña a cada cifra.
+- **Modelo**: 16 tablas en estrella (hecho `Empleo` + dimensiones; `Foco` y `Medida` son selectores desconectados) y 64
+  medidas DAX organizadas por carpetas.
+- **Origen de datos**: el parámetro de Power Query `RutaDatos` apunta por defecto a `data/bi/` de este repositorio en
+  GitHub (acceso anónimo, sin claves). Para trabajar sin conexión, cambie `RutaDatos` (Transformar datos › Parámetros) por
+  la carpeta local `data\bi\` de su clon, terminada en barra invertida, y actualice.
+- **Abrir**: `Indicadores_de_empleo.pbix` en Power BI Desktop, o `Indicadores_de_empleo.pbip` para editar el proyecto
+  fuente. No lleva logotipo ni rótulo institucional: son estimaciones propias, no una publicación oficial del INEI.
 
 ## 12. Estructura del repositorio
 

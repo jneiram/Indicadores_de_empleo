@@ -1,0 +1,26 @@
+/// Selector desconectado de la medida que muestran el mapa, el ranking y el mapa de calor: valor, variación anual o CV.
+table Medida
+	lineageTag: 5cffcde8-8c4a-4200-98e7-341a96fad27f
+
+	/// Valor del indicador, variación anual (pp en tasas, % en niveles) o coeficiente de variación.
+	column Medida
+		dataType: string
+		lineageTag: 8edb1b2f-3c65-492b-811a-2549fe6d879b
+		sourceColumn: Medida
+		sortByColumn: 'Orden medida'
+
+	column 'Orden medida'
+		dataType: int64
+		isHidden
+		lineageTag: 8d2c7a43-bd1b-46d2-85c7-a798903a570f
+		summarizeBy: none
+		sourceColumn: Orden
+
+	partition Medida = m
+		mode: import
+		source =
+				let
+				    Origen = #table(type table [Medida = text, Orden = Int64.Type], {{"Valor", 1}, {"Variación anual", 2}, {"CV %", 3}})
+				in
+				    Origen
+

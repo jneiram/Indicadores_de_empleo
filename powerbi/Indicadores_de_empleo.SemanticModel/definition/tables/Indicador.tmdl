@@ -1,0 +1,56 @@
+/// Los 6 indicadores del alcance con su tipo (nivel o tasa), unidad y definición.
+table Indicador
+	lineageTag: 0ef2f878-bd6f-41b7-8842-2a2ac9f37406
+
+	column 'Indicador ID'
+		dataType: string
+		isHidden
+		lineageTag: 1ad8e563-decb-40a3-a7fe-67237703acd4
+		sourceColumn: indicador_id
+
+	/// Nombre completo del indicador.
+	column Indicador
+		dataType: string
+		lineageTag: 596addd5-a7bc-4cab-be8f-597c6eea2e91
+		sourceColumn: indicador
+		sortByColumn: 'Orden indicador'
+
+	column 'Indicador corto'
+		dataType: string
+		lineageTag: 40a07f5c-60a3-4209-8d9e-1dabbaad1813
+		sourceColumn: indicador_corto
+		sortByColumn: 'Orden indicador'
+
+	/// nivel (personas: PET, PEA) o tasa (porcentaje). Las variaciones de tasas se expresan en puntos porcentuales y las de niveles en %.
+	column Tipo
+		dataType: string
+		lineageTag: 7bc3adef-ab24-45d0-b110-a71d96e2e41e
+		sourceColumn: indicador_tipo
+
+	column Unidad
+		dataType: string
+		lineageTag: 798adc87-a020-4b58-95dc-64de9ca7e4ca
+		sourceColumn: indicador_unidad
+
+	column 'Orden indicador'
+		dataType: int64
+		isHidden
+		lineageTag: b7b11a56-5e36-439f-8f2e-ff7e0b3fde5d
+		summarizeBy: none
+		sourceColumn: indicador_orden
+
+	column Definición
+		dataType: string
+		lineageTag: b2f9558a-f687-4686-9b8c-92ed02073fba
+		sourceColumn: definicion
+
+	partition Indicador = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("dim_indicador.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"indicador_id", type text}, {"indicador", type text}, {"indicador_corto", type text}, {"indicador_tipo", type text}, {"indicador_unidad", type text}, {"indicador_orden", Int64.Type}, {"definicion", type text}}, "en-US")
+				in
+				    Tipos
+

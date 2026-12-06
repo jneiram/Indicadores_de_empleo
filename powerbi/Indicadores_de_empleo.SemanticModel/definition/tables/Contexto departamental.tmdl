@@ -1,0 +1,204 @@
+/// EPEN cruzada con las fuentes externas por departamento y año: ocupados, informalidad y razones derivadas (afiliados al SPP por 100 ocupados, crédito y VBP por ocupado, empleo minero). Asociación descriptiva, no causal.
+table 'Contexto departamental'
+	lineageTag: b592e516-4290-4154-8d97-2aebd8f5b98c
+
+	/// Afiliados activos al SPP (BCRP, promedio anual) por cada 100 ocupados de la EPEN. Razón derivada: los afiliados son stock y no cotizantes.
+	measure 'Afiliados SPP x100' =
+			VAR _anio = [Año en contexto]
+			RETURN CALCULATE(SELECTEDVALUE('Contexto departamental'[Afiliados SPP por 100 ocupados dato]), REMOVEFILTERS('Año'), 'Año'[Año] = _anio)
+		formatString: 0.0
+		displayFolder: Contexto
+		lineageTag: 5bd7771f-8fe1-4643-9ec0-04b65cd2e5f7
+
+	/// Tasa de empleo informal (%) del departamento según la EPEN, en la unidad del mapa (Lima con Callao).
+	measure 'Tasa informalidad' =
+			VAR _anio = [Año en contexto]
+			RETURN CALCULATE(SELECTEDVALUE('Contexto departamental'[Tasa de informalidad dato]), REMOVEFILTERS('Año'), 'Año'[Año] = _anio)
+		formatString: 0.0
+		displayFolder: Contexto
+		lineageTag: 76f0a91d-d0c1-4317-a3db-ca7b39821d51
+
+	/// Crédito directo al sector privado (BCRP, saldo a diciembre) en soles por ocupado de la EPEN.
+	measure 'Crédito por ocupado' =
+			VAR _anio = [Año en contexto]
+			RETURN CALCULATE(SELECTEDVALUE('Contexto departamental'[Crédito por ocupado dato]), REMOVEFILTERS('Año'), 'Año'[Año] = _anio)
+		formatString: #,##0
+		displayFolder: Contexto
+		lineageTag: 3854583b-43a0-4836-af83-41f0872d2bb7
+
+	/// Empleo directo en minería (MINEM, promedio mensual del año; 2025 sin octubre).
+	measure 'Empleo minero' =
+			VAR _anio = [Año en contexto]
+			RETURN CALCULATE(SELECTEDVALUE('Contexto departamental'[Empleo minero dato]), REMOVEFILTERS('Año'), 'Año'[Año] = _anio)
+		formatString: #,##0
+		displayFolder: Contexto
+		lineageTag: 165553ac-6dae-4790-b02c-3cd15bee9b4a
+
+	/// Valor bruto de la producción agropecuaria (MIDAGRI, millones de soles constantes, suma del año). Callao va sumado a Lima.
+	measure VBP =
+			VAR _anio = [Año en contexto]
+			RETURN CALCULATE(SELECTEDVALUE('Contexto departamental'[VBP millones]), REMOVEFILTERS('Año'), 'Año'[Año] = _anio)
+		formatString: #,##0.0
+		displayFolder: Contexto
+		lineageTag: 396feb92-269e-4714-99e8-d4a667fc30c2
+
+	/// Afiliados al SPP por 100 ocupados del departamento en foco (los dominios de Lima usan Lima con Callao).
+	measure 'Afiliados SPP x100 foco' =
+			VAR _f = [Foco mapa]
+			RETURN CALCULATE([Afiliados SPP x100], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		formatString: 0.0
+		displayFolder: Contexto · foco
+		lineageTag: 349517e2-fb1f-4336-a4e6-9ac2cd9dab43
+
+	/// Crédito directo por ocupado (S/) del departamento en foco.
+	measure 'Crédito por ocupado foco' =
+			VAR _f = [Foco mapa]
+			RETURN CALCULATE([Crédito por ocupado], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		formatString: #,##0
+		displayFolder: Contexto · foco
+		lineageTag: 02012a24-2fe6-4628-8174-61c0ccbb23cc
+
+	/// Empleo directo en minería (promedio mensual) del departamento en foco.
+	measure 'Empleo minero foco' =
+			VAR _f = [Foco mapa]
+			RETURN CALCULATE([Empleo minero], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		formatString: #,##0
+		displayFolder: Contexto · foco
+		lineageTag: d9fa08c2-8ff5-4b5c-88da-7e213764812d
+
+	/// VBP agropecuario (millones de S/ constantes) del departamento en foco.
+	measure 'VBP foco' =
+			VAR _f = [Foco mapa]
+			RETURN CALCULATE([VBP], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		formatString: #,##0.0
+		displayFolder: Contexto · foco
+		lineageTag: de77f0eb-e47f-4b3b-82ca-48a1240221f2
+
+	/// Tasa de empleo informal (%) del departamento en foco, en la unidad del mapa.
+	measure 'Tasa informalidad foco' =
+			VAR _f = [Foco mapa]
+			RETURN CALCULATE([Tasa informalidad], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		formatString: 0.0
+		displayFolder: Contexto · foco
+		lineageTag: 97b0a6a9-4104-4335-96d8-ccd48fc3b8fa
+
+	/// Correlación de Pearson entre la tasa de empleo informal y los afiliados al SPP por 100 ocupados en los 24 departamentos del mapa (asociación descriptiva, no causal).
+	measure 'Correlación informalidad–SPP' =
+			VAR _t =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(VALUES('Departamento'[Departamento ID]), "@x", [Afiliados SPP x100], "@y", [Tasa informalidad]),
+			        REMOVEFILTERS('Departamento'),
+			        'Departamento'[Es unidad del mapa] = TRUE()
+			    )
+			VAR _f = FILTER(_t, NOT ISBLANK([@x]) && NOT ISBLANK([@y]))
+			VAR _mx = AVERAGEX(_f, [@x])
+			VAR _my = AVERAGEX(_f, [@y])
+			VAR _cov = SUMX(_f, ([@x] - _mx) * ([@y] - _my))
+			VAR _sx = SQRT(SUMX(_f, ([@x] - _mx) ^ 2))
+			VAR _sy = SQRT(SUMX(_f, ([@y] - _my) ^ 2))
+			RETURN IF(COUNTROWS(_f) >= 3, DIVIDE(_cov, _sx * _sy))
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Contexto
+		lineageTag: 6d958275-8c1b-4f98-889f-720ba17e118e
+
+	/// Subtítulo del gráfico de dispersión informalidad vs afiliación al SPP, con la r de Pearson del año.
+	measure 'Subtítulo asociación' =
+			VAR _r = [Correlación informalidad–SPP]
+			RETURN "24 departamentos · " & [Año en contexto] & IF(NOT ISBLANK(_r), " · r de Pearson = " & FORMAT(_r, "0.00")) & " · asociación descriptiva, no causal"
+		displayFolder: Contexto
+		lineageTag: 9b0daf68-f67f-46b0-a215-5f75824fe787
+
+	column Año
+		dataType: int64
+		isHidden
+		lineageTag: 498a33dd-b08c-41ce-b157-65ce91aa5e4a
+		summarizeBy: none
+		sourceColumn: anio
+
+	column 'Departamento ID'
+		dataType: string
+		isHidden
+		lineageTag: b26ee2a3-9f2f-4150-a84f-ee1b9bc57b08
+		sourceColumn: departamento_id
+
+	column Ocupados
+		dataType: decimal
+		isHidden
+		lineageTag: b4f89564-5e05-42a7-8e10-9febea965ba1
+		summarizeBy: none
+		sourceColumn: ocupados
+
+	column 'Tasa de informalidad dato'
+		dataType: decimal
+		isHidden
+		lineageTag: 1001333e-8f15-4a9a-88e4-a974be9a6829
+		summarizeBy: none
+		sourceColumn: tasa_informalidad
+
+	column 'Afiliados SPP'
+		dataType: decimal
+		isHidden
+		lineageTag: 6b4bf252-8844-48a1-85a1-668277ec799e
+		summarizeBy: none
+		sourceColumn: afiliados_spp
+
+	column 'Crédito millones'
+		dataType: decimal
+		isHidden
+		lineageTag: 42b39218-8438-4e77-a69e-37bc3fa6566d
+		summarizeBy: none
+		sourceColumn: credito_mill_soles
+
+	column 'Empleo minero dato'
+		dataType: decimal
+		isHidden
+		lineageTag: 5acedf0d-4cc3-4fdd-863c-13c31b2e172d
+		summarizeBy: none
+		sourceColumn: empleo_minero
+
+	column 'VBP millones'
+		dataType: decimal
+		isHidden
+		lineageTag: b32f61fd-62c1-486a-a6cc-b7e22258dafc
+		summarizeBy: none
+		sourceColumn: vbp_mill_soles
+
+	column 'Afiliados SPP por 100 ocupados dato'
+		dataType: decimal
+		isHidden
+		lineageTag: 618004b4-a459-4e8f-bb10-45f434bb4521
+		summarizeBy: none
+		sourceColumn: afiliados_spp_por_100_ocupados
+
+	column 'Crédito por ocupado dato'
+		dataType: decimal
+		isHidden
+		lineageTag: 11674cf1-5f9b-4ea2-bf63-d12e580d7a9a
+		summarizeBy: none
+		sourceColumn: credito_por_ocupado_soles
+
+	column 'VBP por ocupado agro dato'
+		dataType: decimal
+		isHidden
+		lineageTag: 3d911500-ca30-4fbe-bc53-c7c9a93e92b6
+		summarizeBy: none
+		sourceColumn: vbp_por_ocupado_agro_soles
+
+	column 'Empleo minero por 100 ocupados dato'
+		dataType: decimal
+		isHidden
+		lineageTag: f4d18c76-7601-4de5-97fd-cca2de276bf5
+		summarizeBy: none
+		sourceColumn: empleo_minero_por_100_ocupados_app
+
+	partition 'Contexto departamental' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("contexto_departamental.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"anio", "departamento_id", "ocupados", "tasa_informalidad", "afiliados_spp", "credito_mill_soles", "empleo_minero", "vbp_mill_soles", "afiliados_spp_por_100_ocupados", "credito_por_ocupado_soles", "vbp_por_ocupado_agro_soles", "empleo_minero_por_100_ocupados_app"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"anio", Int64.Type}, {"departamento_id", type text}, {"ocupados", Currency.Type}, {"tasa_informalidad", Currency.Type}, {"afiliados_spp", Currency.Type}, {"credito_mill_soles", Currency.Type}, {"empleo_minero", Currency.Type}, {"vbp_mill_soles", Currency.Type}, {"afiliados_spp_por_100_ocupados", Currency.Type}, {"credito_por_ocupado_soles", Currency.Type}, {"vbp_por_ocupado_agro_soles", Currency.Type}, {"empleo_minero_por_100_ocupados_app", Currency.Type}}, "en-US")
+				in
+				    Tipos
+

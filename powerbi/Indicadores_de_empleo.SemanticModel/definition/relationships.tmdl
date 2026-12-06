@@ -1,0 +1,64 @@
+relationship Empleo_Año_Año_Año
+	fromColumn: Empleo.Año
+	toColumn: Año.Año
+
+relationship 'Empleo_Departamento ID_Departamento_Departamento ID'
+	fromColumn: Empleo.'Departamento ID'
+	toColumn: Departamento.'Departamento ID'
+
+relationship 'Empleo_Indicador ID_Indicador_Indicador ID'
+	fromColumn: Empleo.'Indicador ID'
+	toColumn: Indicador.'Indicador ID'
+
+relationship 'Empleo_Clave categoría_Categoría_Clave categoría'
+	fromColumn: Empleo.'Clave categoría'
+	toColumn: Categoría.'Clave categoría'
+
+relationship 'Contexto anual_Año_Año_Año'
+	fromColumn: 'Contexto anual'.Año
+	toColumn: Año.Año
+
+relationship 'Contexto anual_Departamento ID_Departamento_Departamento ID'
+	fromColumn: 'Contexto anual'.'Departamento ID'
+	toColumn: Departamento.'Departamento ID'
+
+relationship 'Contexto anual_Serie ID_Serie externa_Serie ID'
+	fromColumn: 'Contexto anual'.'Serie ID'
+	toColumn: 'Serie externa'.'Serie ID'
+
+relationship 'Contexto mensual_Fecha_Mes_Fecha'
+	fromColumn: 'Contexto mensual'.Fecha
+	toColumn: Mes.Fecha
+
+relationship 'Contexto mensual_Departamento ID_Departamento_Departamento ID'
+	fromColumn: 'Contexto mensual'.'Departamento ID'
+	toColumn: Departamento.'Departamento ID'
+
+relationship 'Contexto mensual_Serie ID_Serie externa_Serie ID'
+	fromColumn: 'Contexto mensual'.'Serie ID'
+	toColumn: 'Serie externa'.'Serie ID'
+
+relationship 'Contexto mensual_Serie ID_Serie nacional_Serie ID'
+	fromColumn: 'Contexto mensual'.'Serie ID'
+	toColumn: 'Serie nacional'.'Serie ID'
+
+relationship 'Contexto departamental_Año_Año_Año'
+	fromColumn: 'Contexto departamental'.Año
+	toColumn: Año.Año
+
+relationship 'Contexto departamental_Departamento ID_Departamento_Departamento ID'
+	fromColumn: 'Contexto departamental'.'Departamento ID'
+	toColumn: Departamento.'Departamento ID'
+
+relationship 'Brecha de género_Año_Año_Año'
+	fromColumn: 'Brecha de género'.Año
+	toColumn: Año.Año
+
+relationship 'Brecha de género_Departamento ID_Departamento_Departamento ID'
+	fromColumn: 'Brecha de género'.'Departamento ID'
+	toColumn: Departamento.'Departamento ID'
+
+relationship 'Brecha de género_Indicador ID_Indicador_Indicador ID'
+	fromColumn: 'Brecha de género'.'Indicador ID'
+	toColumn: Indicador.'Indicador ID'
+

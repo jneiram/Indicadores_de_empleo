@@ -1,0 +1,53 @@
+/// Series departamentales de contexto: BCRP (afiliados al SPP, crédito, depósitos), MINEM (empleo minero) y MIDAGRI (VBP agropecuario), con su unidad y regla anual.
+table 'Serie externa'
+	lineageTag: 35831318-1946-4419-9701-2398ab4be534
+
+	column 'Serie ID'
+		dataType: string
+		isHidden
+		lineageTag: 01f78322-f5e4-49dc-bdee-c61a9e803278
+		sourceColumn: serie_id
+
+	column Fuente
+		dataType: string
+		lineageTag: 74ad6b94-712a-4a92-a484-ed758a5c6cfc
+		sourceColumn: fuente
+
+	/// Serie departamental de contexto.
+	column Serie
+		dataType: string
+		lineageTag: fbfa8019-17a9-467c-9be6-4b11070b7d42
+		sourceColumn: serie
+
+	column Unidad
+		dataType: string
+		lineageTag: 20214ab8-d46d-4221-bf8a-a37415399842
+		sourceColumn: unidad
+
+	/// promedio (stocks), suma (flujos como el VBP) o cierre (saldo a diciembre).
+	column 'Regla anual'
+		dataType: string
+		lineageTag: 7f2f3786-3f23-4e81-9c91-d4f098c6fcec
+		sourceColumn: regla_anual
+
+	column Descripción
+		dataType: string
+		lineageTag: b846d2ff-93e2-467b-b332-d7d398d9d519
+		sourceColumn: descripcion
+
+	column Cita
+		dataType: string
+		lineageTag: c25b5a92-abe1-4e74-836f-3bd9042eb58e
+		sourceColumn: cita
+
+	partition 'Serie externa' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("dim_serie_externa.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Departamentales = Table.SelectRows(Encabezados, each [ambito] = "departamental"),
+				    Columnas = Table.SelectColumns(Departamentales, {"serie_id", "fuente", "serie", "unidad", "regla_anual", "descripcion", "cita"})
+				in
+				    Columnas
+

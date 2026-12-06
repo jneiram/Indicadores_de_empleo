@@ -1,0 +1,141 @@
+/// Valor anual de cada serie externa por dominio y año, según su regla (promedio, suma o cierre), con los meses con dato y la variación anual. Callao sumado a Lima.
+table 'Contexto anual'
+	lineageTag: 825a583c-2251-4f98-afe6-ffde305e752a
+
+	/// Serie departamental del filtro; sin selección única, los afiliados al SPP.
+	measure 'Serie externa en contexto' = SELECTEDVALUE('Serie externa'[Serie ID], "BCRP_SPP_AFILIADOS")
+		isHidden
+		displayFolder: _Contexto de filtros
+		lineageTag: 54a47784-d694-4b28-9986-84e0d274342a
+
+	/// Valor anual de la serie departamental elegida (promedio, suma o cierre según su regla anual). Sin selección, afiliados al SPP.
+	measure 'Valor externo' =
+			VAR _anio = [Año en contexto]
+			VAR _s = [Serie externa en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Contexto anual'[Valor anual]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Serie externa'), 'Serie externa'[Serie ID] = _s
+			    )
+		displayFolder: Contexto
+		lineageTag: 094254ba-1ae9-4878-801d-0bfd45e32133
+
+		formatStringDefinition =
+				VAR _u = LOOKUPVALUE('Serie externa'[Unidad], 'Serie externa'[Serie ID], [Serie externa en contexto])
+				RETURN IF(LEFT(_u, 8) = "millones", "#,##0.0", "#,##0")
+
+	/// Variación porcentual frente al año anterior de la serie departamental elegida.
+	measure 'Variación externa anual' =
+			VAR _anio = [Año en contexto]
+			VAR _s = [Serie externa en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Contexto anual'[Variación anual %]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Serie externa'), 'Serie externa'[Serie ID] = _s
+			    )
+		formatString: +0.0" %";-0.0" %";0.0" %"
+		displayFolder: Contexto
+		lineageTag: a26a1e67-2310-48ec-9688-d5a33310a8ef
+
+	/// Variación % anual del empleo minero del departamento en foco (MINEM).
+	measure 'Variación empleo minero foco' =
+			VAR _anio = [Año en contexto]
+			VAR _f = [Foco mapa]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Contexto anual'[Variación anual %]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Serie externa'), 'Serie externa'[Serie ID] = "MINEM_EMPLEO_MINERO",
+			        REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f
+			    )
+		formatString: +0.0" %";-0.0" %";0.0" %"
+		displayFolder: Contexto · foco
+		lineageTag: d820c2b5-bbbf-4e8d-adc5-914a1af7b344
+
+	/// Variación % anual del VBP agropecuario del departamento en foco (MIDAGRI).
+	measure 'Variación VBP foco' =
+			VAR _anio = [Año en contexto]
+			VAR _f = [Foco mapa]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Contexto anual'[Variación anual %]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Serie externa'), 'Serie externa'[Serie ID] = "MIDAGRI_VBP",
+			        REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f
+			    )
+		formatString: +0.0" %";-0.0" %";0.0" %"
+		displayFolder: Contexto · foco
+		lineageTag: 168c0350-94a5-4efe-b811-5ac8e838d1ad
+
+	/// Carmín para el departamento en foco y azul para el resto (barras de la serie departamental).
+	measure 'Color barra externo' = IF(SELECTEDVALUE('Departamento'[Departamento ID]) = [Foco mapa], "#9B1750", "#3B97CA")
+		isHidden
+		displayFolder: Formato
+		lineageTag: f24d6b64-c547-4612-8fe2-64bbaf508311
+
+	/// Título de las barras: serie departamental elegida, unidad y año.
+	measure 'Título serie externa' =
+			VAR _s = [Serie externa en contexto]
+			RETURN LOOKUPVALUE('Serie externa'[Serie], 'Serie externa'[Serie ID], _s) & " (" & LOOKUPVALUE('Serie externa'[Unidad], 'Serie externa'[Serie ID], _s) & ") · " & [Año en contexto]
+		displayFolder: Contexto
+		lineageTag: 3674aa75-3774-4d6b-b658-3be1fe8fc08f
+
+	column Año
+		dataType: int64
+		isHidden
+		lineageTag: 4d8beeca-3648-4a43-9e0c-79d480cb2939
+		summarizeBy: none
+		sourceColumn: anio
+
+	column 'Departamento ID'
+		dataType: string
+		isHidden
+		lineageTag: 42f275b1-d047-4ade-8334-f8f16cc2dc6c
+		sourceColumn: departamento_id
+
+	column 'Serie ID'
+		dataType: string
+		isHidden
+		lineageTag: 5f3503c3-e88e-4ab1-bfd6-2580d32d9a5a
+		sourceColumn: serie_id
+
+	column 'Valor anual'
+		dataType: decimal
+		isHidden
+		lineageTag: 601f9950-dde9-4cca-af66-ede46806dc70
+		summarizeBy: none
+		sourceColumn: valor
+
+	/// Meses con dato en el año (12 = año completo; el BEM de 2025 tiene 11 porque no se publicó octubre).
+	column 'Meses con dato'
+		dataType: int64
+		lineageTag: ae88cea9-c21d-4e84-9793-3c8dd44a50fb
+		summarizeBy: none
+		sourceColumn: n_meses
+
+	/// Verdadero si el año tiene menos de 12 meses con dato.
+	column 'Es parcial'
+		dataType: boolean
+		lineageTag: 3aba63b5-3c22-463e-b8d9-216cd33bf01e
+		sourceColumn: es_parcial
+
+	column 'Variación anual %'
+		dataType: decimal
+		isHidden
+		lineageTag: 3fceb290-14c4-4118-b856-25b9a85081c4
+		summarizeBy: none
+		sourceColumn: variacion_anual_pct
+
+	partition 'Contexto anual' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("contexto_anual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"anio", "departamento_id", "serie_id", "valor", "n_meses", "es_parcial", "variacion_anual_pct"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"anio", Int64.Type}, {"departamento_id", type text}, {"serie_id", type text}, {"valor", Currency.Type}, {"n_meses", Int64.Type}, {"es_parcial", type logical}, {"variacion_anual_pct", Currency.Type}}, "en-US")
+				in
+				    Tipos
+

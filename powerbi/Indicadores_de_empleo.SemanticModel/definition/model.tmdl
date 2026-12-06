@@ -1,0 +1,31 @@
+/// Indicadores de empleo por departamento (PET, PEA, tasas de actividad, ocupación, inactividad y empleo informal) EPEN-INEI 2024-2025, con contexto BCRP, MINEM y MIDAGRI. Fuente: CSV de la capa BI del Job de Databricks (carpeta del parámetro RutaDatos). Estimaciones propias; no es una publicación oficial.
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Empleo
+ref table Departamento
+ref table Foco
+ref table Indicador
+ref table Categoría
+ref table Año
+ref table Medida
+ref table Mes
+ref table 'Serie externa'
+ref table 'Serie nacional'
+ref table 'Contexto anual'
+ref table 'Contexto mensual'
+ref table 'Contexto departamental'
+ref table 'Brecha de género'
+ref table Vigencia
+ref table Calidad
+
+ref cultureInfo es-PE
+

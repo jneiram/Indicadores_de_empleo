@@ -1,0 +1,43 @@
+/// Series macroeconómicas nacionales del BCRP (inflación, tasa de referencia, tipo de cambio, PBI y puestos formales). Tabla aparte para que su selector no se cruce con el de series departamentales.
+table 'Serie nacional'
+	lineageTag: dbacf21d-4c22-4b2b-bec1-6b99df6f52fd
+
+	column 'Serie ID'
+		dataType: string
+		isHidden
+		lineageTag: df19d1b5-ccc3-46d0-894e-b78e54c5a610
+		sourceColumn: serie_id
+
+	/// Serie nacional mensual del BCRP.
+	column Serie
+		dataType: string
+		lineageTag: aef9db85-ef3b-4626-b2b6-37dc449ec9c3
+		sourceColumn: serie
+
+	column Unidad
+		dataType: string
+		lineageTag: cd03d43a-aa94-45cc-86d0-d47e0a80e906
+		sourceColumn: unidad
+
+	/// Código de la serie en BCRPData.
+	column 'Código BCRP'
+		dataType: string
+		lineageTag: f231d143-70f3-4100-80f6-df0039a8492d
+		sourceColumn: codigo_api
+
+	column Descripción
+		dataType: string
+		lineageTag: 5b3ec717-89e1-4a5c-a740-74503e3cc117
+		sourceColumn: descripcion
+
+	partition 'Serie nacional' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("dim_serie_externa.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Nacionales = Table.SelectRows(Encabezados, each [ambito] = "nacional"),
+				    Columnas = Table.SelectColumns(Nacionales, {"serie_id", "serie", "unidad", "codigo_api", "descripcion"})
+				in
+				    Columnas
+

@@ -1,0 +1,23 @@
+/// Años del alcance (2024 y 2025).
+table Año
+	lineageTag: eb543466-a59d-4815-a137-f927496c775d
+
+	/// Año de la encuesta (estimación anual con factor anual).
+	column Año
+		dataType: int64
+		formatString: 0
+		lineageTag: c69d1d3d-6af6-4627-97e0-bd7d4e495719
+		summarizeBy: none
+		sourceColumn: anio
+
+	partition Año = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("dim_anio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"anio"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"anio", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

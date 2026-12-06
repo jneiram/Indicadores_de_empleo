@@ -1,0 +1,47 @@
+/// Calendario mensual de las fuentes externas (enero 2024 a diciembre 2025). Una fila por mes.
+table Mes
+	lineageTag: 2575f8a7-647f-4bf4-8a7f-b73aca451507
+
+	/// Primer día del mes.
+	column Fecha
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: f0c2daa6-b92e-46dd-bebd-9cc9649d82bc
+		sourceColumn: fecha
+
+	column 'Año del mes'
+		dataType: int64
+		formatString: 0
+		lineageTag: f7def1eb-ac7c-4ab2-8a80-02546a7f60ed
+		summarizeBy: none
+		sourceColumn: anio
+
+	column 'Número de mes'
+		dataType: int64
+		isHidden
+		lineageTag: 7f445f8b-9d5e-43b5-8b40-c5c53f2fa3aa
+		summarizeBy: none
+		sourceColumn: mes
+
+	column Mes
+		dataType: string
+		lineageTag: bfbf9c6c-3638-46ef-a07a-c167900e5b09
+		sourceColumn: nombre_mes
+		sortByColumn: 'Número de mes'
+
+	column 'Mes y año'
+		dataType: string
+		lineageTag: 1b1b87ce-be8b-40a9-9b96-d3d4fa0b7ab9
+		sourceColumn: etiqueta
+		sortByColumn: Fecha
+
+	partition Mes = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("dim_mes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha", type date}, {"anio", Int64.Type}, {"mes", Int64.Type}, {"nombre_mes", type text}, {"etiqueta", type text}}, "en-US")
+				in
+				    Tipos
+

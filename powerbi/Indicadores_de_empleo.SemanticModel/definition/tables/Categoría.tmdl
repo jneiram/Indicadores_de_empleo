@@ -1,0 +1,49 @@
+/// Categorías de cada desagregación (Total, sexo, grupo de edad, nivel educativo, área, categoría de ocupación, tamaño de empresa y rama). Clave = desagregación|código.
+table Categoría
+	lineageTag: 54a1a1cd-576d-4e26-b8af-cfc57a552327
+
+	column 'Clave categoría'
+		dataType: string
+		isHidden
+		lineageTag: 42f602d6-1e4b-4f77-af90-7135dade0a96
+		sourceColumn: clave_categoria
+
+	/// Variable de desagregación. Categoría de ocupación, tamaño de empresa y rama solo aplican a la población ocupada.
+	column Desagregación
+		dataType: string
+		lineageTag: b77e4a1f-d70f-4471-b3ef-a4f082fad096
+		sourceColumn: desagregacion
+		sortByColumn: 'Orden desagregación'
+
+	column 'Orden desagregación'
+		dataType: int64
+		isHidden
+		lineageTag: d398b907-e94e-4763-be57-06caafce91d6
+		summarizeBy: none
+		sourceColumn: orden_desagregacion
+
+	/// Categoría dentro de la desagregación. Primaria 1/: incluye sin nivel, educación inicial y básica especial.
+	column Categoría
+		dataType: string
+		lineageTag: 72979651-80fc-4a30-a131-2a3801e24798
+		sourceColumn: categoria
+		sortByColumn: 'Orden categoría'
+
+	column 'Orden categoría'
+		dataType: int64
+		isHidden
+		lineageTag: 207cced3-88d0-4707-919a-8235dae98a25
+		summarizeBy: none
+		sourceColumn: orden_global
+
+	partition Categoría = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("dim_categoria.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"clave_categoria", "desagregacion", "orden_desagregacion", "categoria", "orden_global"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"clave_categoria", type text}, {"desagregacion", type text}, {"orden_desagregacion", Int64.Type}, {"categoria", type text}, {"orden_global", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,4 @@
+/// Modelo de los indicadores de empleo por departamento (EPEN-INEI 2024-2025) con contexto BCRP, MINEM y MIDAGRI. Importa los CSV de la capa BI del pipeline de Databricks.
+database
+	compatibilityLevel: 1702
+

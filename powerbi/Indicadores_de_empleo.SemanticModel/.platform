@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Indicadores_de_empleo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c2c7f890-cc93-49bd-bd56-6d34b299e704"
+  }
+}

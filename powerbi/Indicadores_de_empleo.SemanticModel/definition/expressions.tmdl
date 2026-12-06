@@ -1,0 +1,13 @@
+/// Origen de los CSV de la capa BI, terminado en barra: por defecto la carpeta data/bi del repositorio público en GitHub (acceso anónimo). Para trabajar sin conexión, cambiarlo por la carpeta local data\bi\ del clon.
+expression RutaDatos = "https://raw.githubusercontent.com/jneiram/Indicadores_de_empleo/main/data/bi/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 143e3403-3b15-4a4d-8e4a-45382d362723
+
+/// Lee un CSV de la capa BI desde RutaDatos: si es una URL (http) usa Web.Contents; si es una carpeta local usa File.Contents.
+expression LeerCsv =
+		(archivo as text) as binary =>
+		    if Text.StartsWith(RutaDatos, "http") then
+		        Web.Contents(RutaDatos & archivo)
+		    else
+		        File.Contents(RutaDatos & archivo)
+	lineageTag: 6f932217-8e66-46a7-8585-9c895dda63ce
+

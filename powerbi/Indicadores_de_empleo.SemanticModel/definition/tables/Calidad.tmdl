@@ -1,0 +1,65 @@
+/// Resultado de la suite de calidad (36 pruebas) de la última ejecución del Job: una fila por prueba.
+table Calidad
+	lineageTag: 67dd363f-9da0-460e-9df6-6cab01325db7
+
+	/// Pruebas de calidad del pipeline con estado PASA.
+	measure 'Pruebas aprobadas' = CALCULATE(COUNTROWS('Calidad'), 'Calidad'[Estado] = "PASA")
+		formatString: 0
+		displayFolder: Calidad
+		lineageTag: abfe0bb4-5d15-4011-8816-de7d4cde3db4
+
+	/// Resumen de las pruebas de calidad de la última ejecución, p. ej. «36/36 pruebas de calidad aprobadas».
+	measure 'Pruebas de calidad (texto)' =
+			VAR _ok = [Pruebas aprobadas] + 0
+			RETURN _ok & "/" & COUNTROWS('Calidad') & " pruebas de calidad aprobadas"
+		displayFolder: Calidad
+		lineageTag: 4a7b9055-86a3-4b5a-909e-036d937fd76f
+
+	column Prueba
+		dataType: string
+		lineageTag: e4cb56a5-7625-4f9d-86bc-d91aedd9829e
+		sourceColumn: test
+
+	column Tabla
+		dataType: string
+		lineageTag: 60038953-3069-4e2f-ac35-d83f27f55edf
+		sourceColumn: tabla
+
+	column 'Tipo de prueba'
+		dataType: string
+		lineageTag: 2318920d-95a4-4b82-9e9d-665ca93abd8c
+		sourceColumn: tipo
+
+	/// error (detiene el Job) o aviso (se registra).
+	column Severidad
+		dataType: string
+		lineageTag: 1cfea185-c6ff-4694-9c0e-5b9929e2667b
+		sourceColumn: severidad
+
+	column Estado
+		dataType: string
+		lineageTag: 1ee0d2ab-3159-4ef4-8011-c6ac08a18824
+		sourceColumn: estado
+
+	column 'Filas fallidas'
+		dataType: int64
+		lineageTag: f8f16ed2-3248-4260-bf95-3a5686dae1de
+		summarizeBy: none
+		sourceColumn: filas_fallidas
+
+	column Detalle
+		dataType: string
+		lineageTag: fb2ec491-fafe-484e-b605-a4a8b0280edc
+		sourceColumn: detalle
+
+	partition Calidad = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("calidad.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"test", "tabla", "tipo", "severidad", "estado", "filas_fallidas", "detalle"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"test", type text}, {"tabla", type text}, {"tipo", type text}, {"severidad", type text}, {"estado", type text}, {"filas_fallidas", Int64.Type}, {"detalle", type text}}, "en-US")
+				in
+				    Tipos
+

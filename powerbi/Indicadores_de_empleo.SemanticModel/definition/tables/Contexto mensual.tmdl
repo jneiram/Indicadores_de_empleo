@@ -1,0 +1,54 @@
+/// Valor mensual de cada serie externa por dominio (BCRP, MINEM, MIDAGRI). Grano: serie × dominio × mes.
+table 'Contexto mensual'
+	lineageTag: bf582be6-1d7b-4b49-8afc-3cf6e97eb903
+
+	/// Valor mensual de la serie nacional del BCRP en contexto (sin selección, inflación a 12 meses).
+	measure 'Valor externo mensual' =
+			VAR _s = SELECTEDVALUE('Serie nacional'[Serie ID], "BCRP_PN01273PM")
+			RETURN
+			    CALCULATE(
+			        SUM('Contexto mensual'[Valor mensual]),
+			        REMOVEFILTERS('Serie nacional'), 'Serie nacional'[Serie ID] = _s,
+			        REMOVEFILTERS('Serie externa'),
+			        REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = "PE"
+			    )
+		formatString: #,##0.00
+		displayFolder: Contexto
+		lineageTag: 10546af5-70bb-44fb-b012-6482750921b9
+
+	column Fecha
+		dataType: dateTime
+		isHidden
+		lineageTag: 68488cef-0396-423a-8626-bd83c98c8d43
+		sourceColumn: fecha
+
+	column 'Departamento ID'
+		dataType: string
+		isHidden
+		lineageTag: 53ee3f8e-bce7-4290-b857-1838198a0870
+		sourceColumn: departamento_id
+
+	column 'Serie ID'
+		dataType: string
+		isHidden
+		lineageTag: 1fc1db55-de63-44a8-ae14-df727fb66ffc
+		sourceColumn: serie_id
+
+	column 'Valor mensual'
+		dataType: decimal
+		isHidden
+		lineageTag: c203992c-f722-43d2-b77d-ddf4460ee6d9
+		summarizeBy: none
+		sourceColumn: valor
+
+	partition 'Contexto mensual' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("contexto_mensual.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"fecha", "departamento_id", "serie_id", "valor"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"fecha", type date}, {"departamento_id", type text}, {"serie_id", type text}, {"valor", Currency.Type}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,64 @@
+/// Cédula del dato: fecha de corte, ejecución del Job, periodo, fuentes, universo, notas de precisión y origen del BCRP (API o respaldo). Una fila.
+table Vigencia
+	lineageTag: 702b9dff-6c4f-491a-9cd8-4b82f3b89c59
+
+	/// Fecha de corte, ejecución del Job y origen del BCRP, para el pie de página.
+	measure 'Corte de datos' = "Corte de datos: " & FORMAT(MAX('Vigencia'[Fecha de corte]), "dd/mm/yyyy") & " · Job " & MAX('Vigencia'[Ejecución del Job]) & " · BCRP: " & IF(MAX('Vigencia'[Origen BCRP]) = "api", "API en línea", "respaldo del repositorio")
+		displayFolder: Vigencia
+		lineageTag: dbb2b715-8779-4556-abf7-249c14fd13d4
+
+	/// Última ingesta exitosa de las fuentes (UTC).
+	column 'Fecha de corte'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f5fbf64c-00aa-4c9e-ac9b-5e85474a8eec
+		sourceColumn: fecha_corte
+
+	column 'Generado el'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d8591850-8e53-4776-b93f-1a3665ed38f2
+		sourceColumn: generado_en
+
+	column 'Ejecución del Job'
+		dataType: string
+		lineageTag: c5762f3b-5bee-4e68-8ab2-cf6a96d1bcb1
+		sourceColumn: run_id
+
+	column Periodo
+		dataType: string
+		lineageTag: ed5d7729-321c-429f-95fc-5e13209e0371
+		sourceColumn: periodo
+
+	column Fuentes
+		dataType: string
+		lineageTag: 01cf7215-95c1-41de-a15e-dfb9bba56a81
+		sourceColumn: fuente
+
+	column Universo
+		dataType: string
+		lineageTag: 25306ec9-2ab2-4c73-b6a0-1a437c3da651
+		sourceColumn: universo
+
+	column 'Nota de precisión'
+		dataType: string
+		lineageTag: 7f685aa5-8077-4497-a4ab-9bbee0fe7c31
+		sourceColumn: nota_precision
+
+	/// api (BCRPData en línea) o respaldo (archivos JSON del repositorio).
+	column 'Origen BCRP'
+		dataType: string
+		lineageTag: 8de195e3-b324-4bf9-bd1c-bb4323b718ba
+		sourceColumn: origen_bcrp
+
+	partition Vigencia = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("vigencia.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Fechas = Table.TransformColumns(Encabezados, {{"fecha_corte", each Date.From(DateTime.From(Text.Start(_, 19), "en-US")), type date}, {"generado_en", each Date.From(DateTime.From(Text.Start(_, 19), "en-US")), type date}}),
+				    Tipos = Table.TransformColumnTypes(Fechas, {{"run_id", type text}, {"periodo", type text}, {"fuente", type text}, {"universo", type text}, {"nota_precision", type text}, {"origen_bcrp", type text}})
+				in
+				    Tipos
+

@@ -1,0 +1,523 @@
+/// Hecho principal: una fila por año × dominio (departamento) × indicador × categoría de desagregación, con la estimación EPEN, su precisión (casos, CV, IC 95 %), la regla de publicación, la variación anual y el puesto entre los 24 departamentos.
+table Empleo
+	lineageTag: e88d2cef-2bec-4f8e-bb61-0ab71eb9fb39
+
+	/// Año del filtro; sin selección única, el último año disponible.
+	measure 'Año en contexto' = SELECTEDVALUE('Año'[Año], MAX('Año'[Año]))
+		formatString: 0
+		isHidden
+		displayFolder: _Contexto de filtros
+		lineageTag: 0fc0503c-1e18-4e2e-a321-914f32fb3057
+
+	/// Id del indicador del filtro; sin selección única, la tasa de empleo informal.
+	measure 'Indicador en contexto' = SELECTEDVALUE('Indicador'[Indicador ID], "TASA_INFORMALIDAD")
+		isHidden
+		displayFolder: _Contexto de filtros
+		lineageTag: de4c485e-c0b2-4a14-986b-70b618ea8d48
+
+	/// Clave de la categoría del filtro; sin selección única, el Total.
+	measure 'Categoría en contexto' = SELECTEDVALUE('Categoría'[Clave categoría], "total|0")
+		isHidden
+		displayFolder: _Contexto de filtros
+		lineageTag: fb488726-efe4-4880-bd3c-6312785f887f
+
+	/// Id del departamento en foco; sin selección, Nacional (PE).
+	measure 'Foco en contexto' = SELECTEDVALUE('Foco'[ID foco], "PE")
+		isHidden
+		displayFolder: _Contexto de filtros
+		lineageTag: be60721b-ee17-43c4-be24-d830d5dc99d2
+
+	/// Departamento en foco llevado a la unidad del mapa y de las fuentes externas: los dos dominios de Lima pasan a Lima con Callao (15).
+	measure 'Foco mapa' =
+			VAR _f = [Foco en contexto]
+			RETURN IF(_f IN {"15_1", "15_2"}, "15", _f)
+		isHidden
+		displayFolder: _Contexto de filtros
+		lineageTag: b67a9a0d-92d9-4f01-9d26-d9bd94826f8f
+
+	/// nivel o tasa, según el indicador en contexto.
+	measure 'Tipo en contexto' = LOOKUPVALUE('Indicador'[Tipo], 'Indicador'[Indicador ID], [Indicador en contexto])
+		isHidden
+		displayFolder: _Contexto de filtros
+		lineageTag: 8f8a58b8-6dd2-4cf6-8559-95e8f661951d
+
+	/// Cadena de formato del valor: un decimal en tasas, enteros en niveles (personas).
+	measure 'Formato valor' = IF([Tipo en contexto] = "tasa", "#,##0.0", "#,##0")
+		isHidden
+		displayFolder: Formato
+		lineageTag: 467d5bb2-f843-4e09-8998-50802f8e04ee
+
+	/// Cadena de formato de la variación anual: puntos porcentuales en tasas y % en niveles, con signo.
+	measure 'Formato variación' = IF([Tipo en contexto] = "tasa", "+0.0"" pp"";-0.0"" pp"";0.0"" pp""", "+0.0"" %"";-0.0"" %"";0.0"" %""")
+		isHidden
+		displayFolder: Formato
+		lineageTag: b36869b0-177b-4efd-bb15-ab38c9c7813d
+
+	/// Estimación del indicador en la celda (año × dominio × indicador × categoría). En blanco si la celda no es publicable (menos de 30 casos o CV > 30 %). Sin filtro, usa el último año, la tasa de empleo informal y el Total.
+	measure Valor =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Valor estimado]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat,
+			        'Empleo'[Publicable] = TRUE()
+			    )
+		displayFolder: Celda
+		lineageTag: 05af1eb7-21d7-45d7-991c-2cb6127045dd
+
+		formatStringDefinition = [Formato valor]
+
+	/// Cambio frente al año anterior: puntos porcentuales en tasas y % en niveles. Solo si las dos celdas son publicables.
+	measure 'Variación anual' =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Variación anual dato]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat,
+			        'Empleo'[Publicable] = TRUE()
+			    )
+		displayFolder: Celda
+		lineageTag: d13086c9-fb43-45db-b926-77e3486fad8d
+
+		formatStringDefinition = [Formato variación]
+
+	/// Personas encuestadas en la celda (casos sin expandir, del denominador en las tasas).
+	measure Casos =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Casos muestra]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat
+			    )
+		formatString: #,##0
+		displayFolder: Celda
+		lineageTag: 0dea439f-ecde-4f19-bb0c-c3611568da16
+
+	/// Coeficiente de variación (%) de la estimación: hasta 15 confiable, más de 15 referencial (†), más de 30 no se publica.
+	measure 'CV %' =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Coeficiente de variación]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat
+			    )
+		formatString: 0.0
+		displayFolder: Celda
+		lineageTag: 83f1d2bd-69f2-42de-93e9-59808417bb53
+
+	/// Marca de publicación de la celda: † referencial, — suprimido, vacío confiable.
+	measure Marca =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Marca publicación]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat
+			    )
+		displayFolder: Celda
+		lineageTag: c81293f4-4e34-4538-bc15-91d44ad36887
+
+	/// Límite inferior del intervalo de confianza al 95 % (linealización de Taylor).
+	measure 'IC inferior' =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Límite inferior IC]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat,
+			        'Empleo'[Publicable] = TRUE()
+			    )
+		displayFolder: Celda
+		lineageTag: f50a6130-a544-43af-a052-19845144071a
+
+		formatStringDefinition = [Formato valor]
+
+	/// Límite superior del intervalo de confianza al 95 %.
+	measure 'IC superior' =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Límite superior IC]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat,
+			        'Empleo'[Publicable] = TRUE()
+			    )
+		displayFolder: Celda
+		lineageTag: b0cfc0dc-9c4f-4d99-aefc-03d0a96457f9
+
+		formatStringDefinition = [Formato valor]
+
+	/// Puesto entre los 24 departamentos del mapa (1 = valor más alto). Solo celdas publicables de unidades del mapa.
+	measure Puesto =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Puesto dato]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat
+			    )
+		formatString: 0
+		displayFolder: Celda
+		lineageTag: 30a41f11-b533-4058-aeec-23097397eab1
+
+	/// Puestos ganados (+) o perdidos (−) en el ranking frente al año anterior.
+	measure 'Cambio de puesto' =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			VAR _cat = [Categoría en contexto]
+			RETURN
+			    CALCULATE(
+			        SELECTEDVALUE('Empleo'[Cambio de puesto dato]),
+			        REMOVEFILTERS('Año'), 'Año'[Año] = _anio,
+			        REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind,
+			        REMOVEFILTERS('Categoría'), 'Categoría'[Clave categoría] = _cat
+			    )
+		formatString: +0;-0;0
+		displayFolder: Celda
+		lineageTag: f5aa530b-43f7-4102-9199-fe9d5883d1fe
+
+	/// Valor con su marca de publicación: «—» si se suprime y «†» si es referencial.
+	measure 'Valor (texto)' =
+			VAR _v = [Valor]
+			VAR _m = [Marca]
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        _m = "—", "—",
+			        ISBLANK(_v), BLANK(),
+			        FORMAT(_v, [Formato valor]) & IF(_m = "†", " †")
+			    )
+		displayFolder: Celda
+		lineageTag: a092ac1f-fc87-4e2d-b298-e5cb52979012
+
+	/// Intervalo de confianza al 95 % como texto «inferior – superior».
+	measure 'IC 95 % (texto)' =
+			VAR _i = [IC inferior]
+			VAR _s = [IC superior]
+			VAR _f = [Formato valor]
+			RETURN IF(NOT ISBLANK(_i), FORMAT(_i, _f) & " – " & FORMAT(_s, _f))
+		displayFolder: Celda
+		lineageTag: 1fa3e689-9836-4a67-9d88-c5a52bfdfda8
+
+	/// La medida del selector Medida: Valor (por defecto), Variación anual o CV %.
+	measure 'Medida elegida' =
+			SWITCH(
+			    SELECTEDVALUE('Medida'[Medida], "Valor"),
+			    "Variación anual", [Variación anual],
+			    "CV %", [CV %],
+			    [Valor]
+			)
+		displayFolder: Celda
+		lineageTag: 6aee9c51-31d1-4f42-b7cf-286ea05c57d0
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE('Medida'[Medida], "Valor"), "Variación anual", [Formato variación], "CV %", "0.0", [Formato valor])
+
+	/// Etiqueta del ranking: medida elegida, flecha con los puestos ganados o perdidos y † si es referencial.
+	measure 'Etiqueta ranking' =
+			VAR _v = [Medida elegida]
+			VAR _c = [Cambio de puesto]
+			VAR _fmt = SWITCH(SELECTEDVALUE('Medida'[Medida], "Valor"), "Variación anual", [Formato variación], "CV %", "0.0", [Formato valor])
+			RETURN
+			    IF(
+			        NOT ISBLANK(_v),
+			        FORMAT(_v, _fmt)
+			            & IF([Marca] = "†", " †")
+			            & SWITCH(TRUE(), _c > 0, "  ▲" & _c, _c < 0, "  ▼" & ABS(_c), "")
+			    )
+		displayFolder: Celda
+		lineageTag: 22e216e4-6274-4b3a-aa75-84e8238d67dd
+
+	/// Nombre del dominio en contexto (título de la ficha emergente).
+	measure 'Departamento seleccionado' = SELECTEDVALUE('Departamento'[Departamento], "Varios departamentos")
+		displayFolder: Celda
+		lineageTag: 8dad4b22-c11e-4c45-8541-b727bc477862
+
+	/// Carmín para el departamento en foco y azul marino para el resto (ranking y mapa).
+	measure 'Color barra' =
+			VAR _d = SELECTEDVALUE('Departamento'[Departamento ID])
+			RETURN IF(_d = [Foco mapa] || _d = [Foco en contexto], "#9B1750", "#203864")
+		isHidden
+		displayFolder: Formato
+		lineageTag: c08f1d9e-1f01-4a1e-b72b-edfa9adc46b4
+
+	/// Nombre del departamento elegido en el selector Foco (Nacional si no hay selección).
+	measure 'Departamento en foco' = SELECTEDVALUE('Foco'[Departamento en foco], "Nacional")
+		displayFolder: Departamento en foco
+		lineageTag: 3f957fff-7c6d-4326-a4f7-679a560dd8d5
+
+	/// Valor del departamento en foco, sin importar el departamento del visual.
+	measure 'Valor foco' =
+			VAR _f = [Foco en contexto]
+			RETURN CALCULATE([Valor], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		displayFolder: Departamento en foco
+		lineageTag: 31dbced1-1f7c-4728-b72e-04b151ae3578
+
+		formatStringDefinition = [Formato valor]
+
+	/// Valor del departamento en foco con su marca († o —).
+	measure 'Valor (texto) foco' =
+			VAR _f = [Foco en contexto]
+			RETURN CALCULATE([Valor (texto)], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		displayFolder: Departamento en foco
+		lineageTag: 9456fcf1-ec17-4c67-ae60-bd45b76c63fb
+
+	/// Variación anual del departamento en foco (pp en tasas, % en niveles).
+	measure 'Variación anual foco' =
+			VAR _f = [Foco en contexto]
+			RETURN CALCULATE([Variación anual], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		displayFolder: Departamento en foco
+		lineageTag: 96f1d096-67b8-4290-a9bd-524adfe5f779
+
+		formatStringDefinition = [Formato variación]
+
+	/// Casos de la muestra del departamento en foco.
+	measure 'Casos foco' =
+			VAR _f = [Foco en contexto]
+			RETURN CALCULATE([Casos], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		formatString: #,##0
+		displayFolder: Departamento en foco
+		lineageTag: a7b914cf-620d-42ca-baa3-b909e7a4b8d8
+
+	/// Coeficiente de variación (%) del departamento en foco.
+	measure 'CV % foco' =
+			VAR _f = [Foco en contexto]
+			RETURN CALCULATE([CV %], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		formatString: 0.0
+		displayFolder: Departamento en foco
+		lineageTag: 694d606b-ed2f-4f93-a408-a1067804f7bd
+
+	/// Límite inferior del IC 95 % del departamento en foco.
+	measure 'IC inferior foco' =
+			VAR _f = [Foco en contexto]
+			RETURN CALCULATE([IC inferior], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		displayFolder: Departamento en foco
+		lineageTag: 9636c9c0-ccd8-47d4-a8f8-bddaadf91ba3
+
+		formatStringDefinition = [Formato valor]
+
+	/// Límite superior del IC 95 % del departamento en foco.
+	measure 'IC superior foco' =
+			VAR _f = [Foco en contexto]
+			RETURN CALCULATE([IC superior], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		displayFolder: Departamento en foco
+		lineageTag: 59d51c50-38ec-4a38-8e57-f0e23eef1d8e
+
+		formatStringDefinition = [Formato valor]
+
+	/// Medida del selector Medida para el departamento en foco.
+	measure 'Medida elegida foco' =
+			VAR _f = [Foco en contexto]
+			RETURN CALCULATE([Medida elegida], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+		displayFolder: Departamento en foco
+		lineageTag: 07d276f5-f898-4370-8a4d-efb1dfe3a12f
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE('Medida'[Medida], "Valor"), "Variación anual", [Formato variación], "CV %", "0.0", [Formato valor])
+
+	/// Puesto del departamento en foco entre los 24 departamentos y cambio frente al año anterior (▲ sube, ▼ baja). «—» si no entra al ranking (Nacional o dominios de Lima).
+	measure 'Puesto foco (texto)' =
+			VAR _f = [Foco en contexto]
+			VAR _p = CALCULATE([Puesto], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+			VAR _c = CALCULATE([Cambio de puesto], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+			RETURN
+			    IF(
+			        ISBLANK(_p),
+			        "—",
+			        "#" & _p & " de 24" & SWITCH(TRUE(), _c > 0, "  ▲" & _c, _c < 0, "  ▼" & ABS(_c), "")
+			    )
+		displayFolder: Departamento en foco
+		lineageTag: bc7573a6-d93d-4452-9e58-edef871eb5ae
+
+	/// CV e intervalo de confianza al 95 % del departamento en foco, como texto.
+	measure 'Precisión foco (texto)' =
+			VAR _f = [Foco en contexto]
+			VAR _cv = CALCULATE([CV %], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+			VAR _ic = CALCULATE([IC 95 % (texto)], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+			RETURN IF(NOT ISBLANK(_cv), "CV " & FORMAT(_cv, "0.0") & " % · IC 95 %: " & _ic)
+		displayFolder: Departamento en foco
+		lineageTag: 67776598-91e0-4573-bd0f-7421c43ba07f
+
+	/// Indicador · departamento en foco · año · categoría, para los subtítulos de las tarjetas.
+	measure Subtítulo =
+			VAR _ind = LOOKUPVALUE('Indicador'[Indicador], 'Indicador'[Indicador ID], [Indicador en contexto])
+			VAR _cat = LOOKUPVALUE('Categoría'[Categoría], 'Categoría'[Clave categoría], [Categoría en contexto])
+			RETURN _ind & " · " & [Departamento en foco] & " · " & [Año en contexto] & IF(_cat <> "Total", " · " & _cat)
+		displayFolder: Departamento en foco
+		lineageTag: 6c3f5c24-2d13-4abe-a35e-b6c157e5d73f
+
+	/// Mediana del valor entre los 24 departamentos del mapa (referencia para comparar al departamento en foco).
+	measure 'Mediana departamental' =
+			VAR _deptos =
+			    CALCULATETABLE(
+			        VALUES('Departamento'[Departamento ID]),
+			        REMOVEFILTERS('Departamento'),
+			        'Departamento'[Es unidad del mapa] = TRUE()
+			    )
+			RETURN CALCULATE(MEDIANX(_deptos, [Valor]), REMOVEFILTERS('Departamento'))
+		displayFolder: Comparación
+		lineageTag: bb32de63-14a4-4cbe-8c8a-30e639ab4f5f
+
+		formatStringDefinition = [Formato valor]
+
+	/// Diferencia del departamento en foco frente a la mediana departamental: pp en tasas, % en niveles.
+	measure 'Brecha vs mediana' =
+			VAR _f = [Valor foco]
+			VAR _m = [Mediana departamental]
+			RETURN
+			    IF(
+			        NOT ISBLANK(_f) && NOT ISBLANK(_m),
+			        IF([Tipo en contexto] = "tasa", _f - _m, DIVIDE(_f - _m, _m) * 100)
+			    )
+		displayFolder: Comparación
+		lineageTag: 783fdd36-58a4-4595-a577-8a453b19c83b
+
+		formatStringDefinition = [Formato variación]
+
+	/// Etiqueta de las columnas por categoría: medida elegida del departamento en foco con † si es referencial.
+	measure 'Etiqueta valor' =
+			VAR _f = [Foco en contexto]
+			VAR _v = [Medida elegida foco]
+			VAR _m = CALCULATE([Marca], REMOVEFILTERS('Departamento'), 'Departamento'[Departamento ID] = _f)
+			VAR _fmt = SWITCH(SELECTEDVALUE('Medida'[Medida], "Valor"), "Variación anual", [Formato variación], "CV %", "0.0", [Formato valor])
+			RETURN IF(NOT ISBLANK(_v), FORMAT(_v, _fmt) & IF(_m = "†", " †"))
+		displayFolder: Departamento en foco
+		lineageTag: 0976d246-d9f5-48db-8bfd-05f3a5b3e7b0
+
+	column Año
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09de8fdd-b28c-411f-9e03-3e0d91de7d1d
+		summarizeBy: none
+		sourceColumn: anio
+
+	column 'Departamento ID'
+		dataType: string
+		isHidden
+		lineageTag: f6d857f0-a648-4dc8-aed2-c7d4739e1c78
+		sourceColumn: departamento_id
+
+	column 'Indicador ID'
+		dataType: string
+		isHidden
+		lineageTag: 8d73d349-cb65-4626-8492-c74d68805359
+		sourceColumn: indicador_id
+
+	column 'Clave categoría'
+		dataType: string
+		isHidden
+		lineageTag: 6c041f5f-ebda-4cab-9de2-462f862f1b20
+		sourceColumn: clave_categoria
+
+	column 'Valor estimado'
+		dataType: decimal
+		isHidden
+		lineageTag: 9e605466-750b-425e-9abc-5352e989669a
+		summarizeBy: none
+		sourceColumn: valor
+
+	column 'Casos muestra'
+		dataType: int64
+		isHidden
+		lineageTag: 5f8af9c0-4e71-4a27-b1b2-4d3ac2cb4c6a
+		summarizeBy: none
+		sourceColumn: n_muestra
+
+	column 'Coeficiente de variación'
+		dataType: decimal
+		isHidden
+		lineageTag: 538e5858-9b80-4204-9391-3d3234f18578
+		summarizeBy: none
+		sourceColumn: cv
+
+	column 'Límite inferior IC'
+		dataType: decimal
+		isHidden
+		lineageTag: 0a760ef9-ec3a-46b0-8cb8-caf1c5de233b
+		summarizeBy: none
+		sourceColumn: ic_inferior
+
+	column 'Límite superior IC'
+		dataType: decimal
+		isHidden
+		lineageTag: 33ed7cb0-7d98-40cd-b94f-573efad6f5af
+		summarizeBy: none
+		sourceColumn: ic_superior
+
+	/// confiable (CV ≤ 15 %), referencial (CV > 15 %, se marca †) o suprimido (menos de 30 casos o CV > 30 %, se muestra —).
+	column Confiabilidad
+		dataType: string
+		lineageTag: 07b09eee-98d7-48d7-b5aa-6c8250892596
+		sourceColumn: confiabilidad
+
+	column Publicable
+		dataType: boolean
+		isHidden
+		lineageTag: 357961b2-df37-4b40-b72c-93e0ab0eca1d
+		sourceColumn: publicable
+
+	column 'Marca publicación'
+		dataType: string
+		isHidden
+		lineageTag: 14973d88-e63b-4194-aa12-24b40a932a06
+		sourceColumn: marca
+
+	column 'Variación anual dato'
+		dataType: decimal
+		isHidden
+		lineageTag: b36acd5b-30c8-4c0f-8319-e379908f4381
+		summarizeBy: none
+		sourceColumn: variacion_anual
+
+	column 'Puesto dato'
+		dataType: int64
+		isHidden
+		lineageTag: bfd3ddec-ebc5-459e-a1de-581a977cade5
+		summarizeBy: none
+		sourceColumn: puesto
+
+	column 'Cambio de puesto dato'
+		dataType: int64
+		isHidden
+		lineageTag: 04b1da6f-3b1f-483d-9326-cfd20cb86fe4
+		summarizeBy: none
+		sourceColumn: cambio_puesto
+
+	partition Empleo = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("empleo.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"anio", "departamento_id", "indicador_id", "clave_categoria", "valor", "n_muestra", "cv", "ic_inferior", "ic_superior", "confiabilidad", "publicable", "marca", "variacion_anual", "puesto", "cambio_puesto"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"anio", Int64.Type}, {"departamento_id", type text}, {"indicador_id", type text}, {"clave_categoria", type text}, {"valor", Currency.Type}, {"n_muestra", Int64.Type}, {"cv", Currency.Type}, {"ic_inferior", Currency.Type}, {"ic_superior", Currency.Type}, {"confiabilidad", type text}, {"publicable", type logical}, {"marca", type text}, {"variacion_anual", Currency.Type}, {"puesto", Int64.Type}, {"cambio_puesto", Int64.Type}}, "en-US")
+				in
+				    Tipos
+

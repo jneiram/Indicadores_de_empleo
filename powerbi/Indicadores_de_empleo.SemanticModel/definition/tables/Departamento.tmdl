@@ -1,0 +1,72 @@
+/// Dominios de estimación: Nacional, los 25 dominios publicados por la EPEN (Lima en dos) y Lima con Callao (unidad del mapa y de las fuentes externas). Una fila por dominio.
+table Departamento
+	lineageTag: 55b4a347-042b-4983-807c-4b4b240b4401
+
+	column 'Departamento ID'
+		dataType: string
+		isHidden
+		lineageTag: c06c168d-c435-4cd6-bbf6-7ac2d7092f61
+		sourceColumn: departamento_id
+
+	/// Nombre del dominio de estimación. «Lima (incluye Callao)» es la unidad del mapa; «Lima Metropolitana y Prov. Const. Callao» y «Lima región» son los dominios publicados.
+	column Departamento
+		dataType: string
+		lineageTag: 51e73734-f6fb-49c2-9f7d-6d49fc2209ab
+		sourceColumn: departamento
+		sortByColumn: 'Orden departamento'
+
+	/// nacional, departamento (dominio publicado) o departamento_mapa (Lima con Callao, solo para mapa y fuentes externas).
+	column Nivel
+		dataType: string
+		lineageTag: 1eb38773-bb9a-45f8-91b3-f1f24deca474
+		sourceColumn: nivel
+
+	column 'Orden departamento'
+		dataType: int64
+		isHidden
+		lineageTag: aac41ab5-5291-4427-827d-149be095a25e
+		summarizeBy: none
+		sourceColumn: departamento_orden
+
+	/// Verdadero para Nacional y los 25 dominios que publica la EPEN.
+	column Publicado
+		dataType: boolean
+		lineageTag: a81d15d5-9399-4189-9a3c-149bdd814c9a
+		sourceColumn: publicado
+
+	/// Verdadero para los 24 departamentos del mapa (Lima con Callao en una sola unidad); son los que entran al ranking.
+	column 'Es unidad del mapa'
+		dataType: boolean
+		lineageTag: c1077d19-9889-42e8-b784-5e512336c261
+		sourceColumn: es_unidad_mapa
+
+	/// Nombre del departamento para geocodificar el mapa.
+	column 'Nombre mapa'
+		dataType: string
+		lineageTag: 8c421861-f90b-499b-aca9-6c186f97e10f
+		dataCategory: StateOrProvince
+		sourceColumn: nombre_mapa
+
+	/// Departamento y país (p. ej. «Cajamarca, Perú») para que el mapa ubique sin ambigüedad.
+	column 'Ubicación mapa'
+		dataType: string
+		lineageTag: 01d14a8a-4948-45e8-aa38-6552f223cb22
+		dataCategory: Place
+		sourceColumn: ubicacion_mapa
+
+	column Nota
+		dataType: string
+		lineageTag: cd08ab14-78a2-4c12-904c-54f4e9d9ddb9
+		sourceColumn: nota
+
+	partition Departamento = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("dim_departamento.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"departamento_id", "departamento", "nivel", "departamento_orden", "publicado", "es_unidad_mapa", "nombre_mapa", "ubicacion_mapa", "nota"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"departamento_id", type text}, {"departamento", type text}, {"nivel", type text}, {"departamento_orden", Int64.Type}, {"publicado", type logical}, {"es_unidad_mapa", type logical}, {"nombre_mapa", type text}, {"ubicacion_mapa", type text}, {"nota", type text}}, "en-US")
+				in
+				    Tipos
+

@@ -1,0 +1,88 @@
+/// Brecha mujeres − hombres (pp) en las tasas de actividad, ocupación e informalidad por departamento y año, con su significancia aproximada.
+table 'Brecha de género'
+	lineageTag: 6f816d8e-0f50-42de-a733-3daf9ce9e731
+
+	/// Tasa de mujeres menos tasa de hombres (pp) del indicador en contexto; solo si ambas celdas son publicables.
+	measure 'Brecha de género (pp)' =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			RETURN CALCULATE(SELECTEDVALUE('Brecha de género'[Brecha dato]), REMOVEFILTERS('Año'), 'Año'[Año] = _anio, REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind)
+		formatString: +0.0" pp";-0.0" pp";0.0" pp"
+		displayFolder: Género
+		lineageTag: 8637d855-b3a4-4387-9d53-53aa8d68dd48
+
+	/// Tasa (%) de los hombres para el indicador en contexto.
+	measure 'Tasa hombres' =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			RETURN CALCULATE(SELECTEDVALUE('Brecha de género'[Tasa hombres dato]), REMOVEFILTERS('Año'), 'Año'[Año] = _anio, REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind)
+		formatString: 0.0
+		displayFolder: Género
+		lineageTag: b7f85638-621a-47c0-94f9-05dcbab66486
+
+	/// Tasa (%) de las mujeres para el indicador en contexto.
+	measure 'Tasa mujeres' =
+			VAR _anio = [Año en contexto]
+			VAR _ind = [Indicador en contexto]
+			RETURN CALCULATE(SELECTEDVALUE('Brecha de género'[Tasa mujeres dato]), REMOVEFILTERS('Año'), 'Año'[Año] = _anio, REMOVEFILTERS('Indicador'), 'Indicador'[Indicador ID] = _ind)
+		formatString: 0.0
+		displayFolder: Género
+		lineageTag: 28901662-4265-4139-a5f8-761d81a42d4c
+
+	column Año
+		dataType: int64
+		isHidden
+		lineageTag: 28f8b5ce-62e4-4b84-8f69-8695348555c0
+		summarizeBy: none
+		sourceColumn: anio
+
+	column 'Departamento ID'
+		dataType: string
+		isHidden
+		lineageTag: 1c275a86-cf6c-42f7-b5a3-77b4c6ca23ef
+		sourceColumn: departamento_id
+
+	column 'Indicador ID'
+		dataType: string
+		isHidden
+		lineageTag: 8c6f441f-8017-45c5-9262-7455ec2fa69f
+		sourceColumn: indicador_id
+
+	column 'Tasa hombres dato'
+		dataType: decimal
+		isHidden
+		lineageTag: 3e392ae9-7ddc-447e-a18f-b210708d8b75
+		summarizeBy: none
+		sourceColumn: tasa_hombres
+
+	column 'Tasa mujeres dato'
+		dataType: decimal
+		isHidden
+		lineageTag: b5bb5d0b-c673-4107-b26a-cc3c8f38f1fa
+		summarizeBy: none
+		sourceColumn: tasa_mujeres
+
+	column 'Brecha dato'
+		dataType: decimal
+		isHidden
+		lineageTag: f60e3665-fcde-401d-b4ca-30b5ec5add2c
+		summarizeBy: none
+		sourceColumn: brecha_pp
+
+	/// Verdadero si |brecha| > 1,96 × error estándar aproximado (supone independencia entre sexos).
+	column 'Brecha significativa'
+		dataType: boolean
+		lineageTag: dc96a562-34df-4ba5-a767-735ab7fb6408
+		sourceColumn: brecha_significativa_aprox
+
+	partition 'Brecha de género' = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(LeerCsv("brecha_genero.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"anio", "departamento_id", "indicador_id", "tasa_hombres", "tasa_mujeres", "brecha_pp", "brecha_significativa_aprox"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"anio", Int64.Type}, {"departamento_id", type text}, {"indicador_id", type text}, {"tasa_hombres", Currency.Type}, {"tasa_mujeres", Currency.Type}, {"brecha_pp", Currency.Type}, {"brecha_significativa_aprox", type logical}}, "en-US")
+				in
+				    Tipos
+
