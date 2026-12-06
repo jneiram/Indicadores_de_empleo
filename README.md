@@ -212,7 +212,38 @@ python scripts/descargar_respaldo_bcrp.py 2024-1 2025-12   # (opcional) regenera
 
 ## 10. Respuestas con datos
 
-_Se completa con los resultados de la ejecución del Job en Databricks._
+Resultados de la ejecución del Job `indicadores_empleo_pipeline` en Databricks Free Edition (diciembre de 2026): las 6 tareas
+terminaron bien, la suite de calidad dio **36 pasan · 0 avisos · 0 errores**, el BCRP se leyó de la **API** (no del respaldo)
+y la capa BI exportó 14 CSV (9 765 filas; 4 146 celdas de indicadores). Las cifras son estimaciones puntuales de la muestra;
+las variaciones no llevan prueba de significancia, salvo la brecha de género (aproximada).
+
+**P1. Informalidad por departamento (2025).** La tasa de empleo informal va de **88,6 % en Cajamarca** a **57,0 % en Lima
+(con Callao)**. Puno (88,0 %), Apurímac (86,7 %), Amazonas (86,4 %) y Huancavelica (85,6 %) completan los cinco primeros.
+Frente a 2024, Cajamarca sube dos puestos (+1,6 pp) hasta el primero; Junín es el que más baja (−2,2 pp, tres puestos),
+junto con Madre de Dios (−2,4 pp) y Lima (−2,1 pp). Ninguna de las 24 celdas es referencial ni se suprime.
+
+**P2. Brecha de género en la tasa de actividad (2025).** En los 10 departamentos con mayor brecha, la participación de las
+mujeres está entre 18 y 22 pp por debajo de la de los hombres: Ucayali (−22,2 pp), Tumbes (−21,7), Amazonas (−20,7), Pasco
+(−20,5) y Piura (−19,7). En todos ellos la brecha es mayor que su margen de error aproximado al 95 %.
+
+**P3. Cambio nacional 2024 → 2025.**
+
+| Indicador | 2024 | 2025 | Variación | CV 2025 |
+|---|---:|---:|---:|---:|
+| PET (personas) | 26 276 644 | 26 601 316 | +1,24 % | 0,71 % |
+| PEA (personas) | 18 344 229 | 18 477 203 | +0,72 % | 0,81 % |
+| Tasa de actividad | 69,81 % | 69,46 % | −0,35 pp | 0,26 % |
+| Tasa de ocupación | 94,43 % | 95,12 % | +0,69 pp | 0,10 % |
+| Tasa de inactividad | 30,19 % | 30,54 % | +0,35 pp | 0,60 % |
+| Tasa de empleo informal | 70,95 % | 70,16 % | −0,79 pp | 0,44 % |
+
+**P4. Informalidad y formalización previsional.** La asociación es fuerte y negativa: la correlación de Pearson entre la tasa
+de informalidad y los afiliados al SPP por cada 100 ocupados es **−0,93 (2024) y −0,92 (2025)**; con el crédito por ocupado
+es −0,67 y −0,68. Cajamarca tiene 34 afiliados al SPP por cada 100 ocupados y unos S/ 7 600 de crédito por ocupado; Lima,
+77 afiliados y S/ 49 600. Es una asociación entre 24 departamentos, no una relación causal.
+
+**P5. Rama con mayor informalidad (2025).** En 23 de los 24 departamentos es **agricultura, pesca y minería** (de 99,8 % en
+Amazonas a 77,7 % en Moquegua). La excepción es Ica, donde la rama más informal es la **construcción** (86,4 %).
 
 ## 11. Power BI
 
